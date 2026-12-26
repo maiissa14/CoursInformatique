@@ -16,6 +16,11 @@ const losange = (x, a, b, r) => { x.beginPath(); for (const [u, v] of [[0, -r], 
 
 // chaque emblème tient dans un cercle de rayon 1
 const MATIERES = {
+  // une puce et ses broches
+  'Machine et nombres': { couleur: '#dd5f93', dessin(x) {
+    x.lineJoin = 'miter'; x.lineWidth = 0.14; x.strokeRect(-0.56, -0.56, 1.12, 1.12); losange(x, 0, 0, 0.3);
+    x.lineWidth = 0.11; for (const k of [-0.32, 0, 0.32]) for (const m of [-1, 1]) { x.beginPath(); x.moveTo(m * 0.6, k); x.lineTo(m * 0.95, k); x.moveTo(k, m * 0.6); x.lineTo(k, m * 0.95); x.stroke(); }
+  } },
   // l'invite de Python : >_
   'Programmation Python': { couleur: '#2f86d6', dessin(x) {
     x.lineJoin = 'miter'; x.lineWidth = 0.2; x.beginPath(); x.moveTo(-0.78, -0.62); x.lineTo(-0.1, 0); x.lineTo(-0.78, 0.62); x.stroke();
@@ -44,6 +49,12 @@ const MATIERES = {
     x.lineWidth = 0.09;
     for (const m of [-1, 1]) { x.beginPath(); x.moveTo(0, -0.75); x.lineTo(m * 0.48, 0); x.stroke(); for (const k of [-1, 1]) { x.beginPath(); x.moveTo(m * 0.48, 0); x.lineTo(m * 0.48 + k * 0.27, 0.7); x.stroke(); dot(x, m * 0.48 + k * 0.27, 0.72, 0.15); } dot(x, m * 0.48, 0, 0.18); }
     losange(x, 0, -0.72, 0.3);
+  } },
+  // la méthode des rectangles sous une courbe
+  'Calcul numérique': { couleur: '#1fa3a3', dessin(x) {
+    x.lineJoin = 'miter'; x.lineWidth = 0.09; [0.42, 0.74, 1.06].forEach((h, i) => x.strokeRect(-0.75 + i * 0.5, 0.75 - h, 0.5, h));
+    x.lineWidth = 0.13; x.beginPath(); x.moveTo(-0.9, 0.42); x.bezierCurveTo(-0.3, 0.2, 0.1, -0.35, 0.85, -0.8); x.stroke();
+    dot(x, -0.9, 0.42, 0.13); dot(x, 0.85, -0.8, 0.13);
   } },
   // une étoile : ce qui vient d'arriver
   'Nouveaux cours': { couleur: '#e8e0cc', dessin(x) {
