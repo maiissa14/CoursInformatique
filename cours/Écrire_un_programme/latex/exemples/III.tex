@@ -40,6 +40,7 @@ Si ce résultat doit être utilisé ensuite dans le programme pour un autre calc
 \exemple{Appels de la fonction inverse}{R122}
 Utilisation de la fonction~\ref{e:R121} :
 \code{R122.txt}
+\corrsource
 
 % [R123]
 \exemple{Recherche d'un maximum dans une liste}{R123}
@@ -62,9 +63,11 @@ On contrôle si la valeur passée en paramètre pour exécuter la fonction est b
 \exemple{Test de la lettre e : programme erroné}{R128}
 Il s'agit de tester si une chaîne de caractères contient la lettre \py{'e'} ou la lettre \py{'E'}. Un élève produit le code suivant :
 \code{R128.py}
+\corrsource
 Une bonne première batterie de tests consiste à vérifier cette fonction avec quelques chaînes simples, par exemple \py{'info'}, \py{'ETE'}, \py{'the'}. La fonction renvoie \py{False} tout le temps. En plaçant un \py{print(i)} juste avant le test, on se rend compte qu'on itère sur des entiers et non sur des caractères. Ceci permet de corriger le premier problème.
 
 % [R129]
 \exemple{Test de la lettre e : programme corrigé}{R129}
 La même batterie de tests, sur la fonction corrigée, révèle que certaines chaînes ne sont pas correctement traitées. On peut alors conclure quant à la seconde erreur commise ici (le \py{else}) et rectifier son programme :
 \code{R129.py}
+\corrsource

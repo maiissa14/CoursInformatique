@@ -215,7 +215,7 @@ On teste ensuite la classe \py{Bernoulli}.
 
 % [R161]
 \begin{encadre}{Mise en garde}
-Comme pour les méthodes, lorsqu'on appelle \py{nom.attribut} pour \py{nom} dans une sous-classe, \py{attribut} est d'abord recherché au niveau de la sous-classe ; s'il n'y est pas trouvé, il est recherché au niveau de la classe.
+Les attributs définis par \py{self} dans les constructeurs sont tous rangés dans l'objet : un attribut de même nom créé par la classe fille remplace la valeur donnée par la classe mère. \corrsource
 
 En conséquence, il faut éviter d'introduire dans la classe fille un nouvel attribut portant le nom d'un attribut défini au niveau de la classe mère, pour éviter les confusions. Par exemple, pour une classe \py{Binomiale} fille de \py{VariableAleatoire}, il ne faut pas appeler \py{n} le premier paramètre de la loi, car \py{n} désigne le nombre de valeurs prises par la variable aléatoire dans la classe mère.
 \end{encadre}
@@ -226,11 +226,11 @@ En conséquence, il faut éviter d'introduire dans la classe fille un nouvel att
 \begin{defn}{Méthodes spéciales, classe object}{R162}
 Les \textbf{méthodes spéciales} sont celles qui se présentent sous la forme \py{\_\_nom\_de\_la\_methode\_\_} : on les repère par la présence des tirets bas avant et après le nom. C'est le cas de \py{\_\_init\_\_}, \py{\_\_repr\_\_} et \py{\_\_str\_\_}.
 
-Elles sont définies dans la classe \py{object}, dont dérivent toutes les classes : la classe \py{object} est en quelque sorte l'ancêtre de toutes les classes. Si une méthode de ce type est appelée, Python cherche la définition du meilleur niveau de classe, c'est-à-dire la plus jeune dans laquelle cette méthode a été surchargée.
+Certaines d'entre elles (\py{\_\_init\_\_}, \py{\_\_repr\_\_}, \py{\_\_str\_\_}, mais pas \py{\_\_add\_\_}) \corrsource sont définies dans la classe \py{object}, dont dérivent toutes les classes : la classe \py{object} est en quelque sorte l'ancêtre de toutes les classes. Si une méthode de ce type est appelée, Python cherche la définition du meilleur niveau de classe, c'est-à-dire la plus jeune dans laquelle cette méthode a été surchargée.
 \end{defn}
 
 % [R163]
 \begin{propriete}{La méthode \py{\_\_add\_\_} et l'opérateur \py{+}}{R163}
-La méthode spéciale \py{\_\_add\_\_} est appelée chaque fois qu'on exécute \py{+} entre deux objets. Il est équivalent d'écrire \py{11+12} ou \py{11.\_\_add\_\_(12)}, aussi bien entre entiers qu'entre listes.
+La méthode spéciale \py{\_\_add\_\_} est appelée chaque fois qu'on exécute \py{+} entre deux objets. Il est équivalent d'écrire \py{11+12} ou \py{(11).\_\_add\_\_(12)} \corrsource, aussi bien entre entiers qu'entre listes.
 \end{propriete}
 Entre deux listes, le symbole \py{+} exécute la concaténation des deux listes, alors qu'entre deux entiers il exécute la somme des entiers.

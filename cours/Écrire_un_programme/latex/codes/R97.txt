@@ -1,6 +1,6 @@
 >>> monfichier = open("Haïku.txt", "w", encoding='utf-8')
->>> monfichier.write(Un vieil étang et\nUne grenouille qui plonge, \n")
-45 # nombre de caractères écrits
+>>> monfichier.write("Un vieil étang et\nUne grenouille qui plonge, \n")
+46 # nombre de caractères écrits
 >>> monfichier.close()
 >>> monfichier = open("Haïku.txt", "a")
 >>> monfichier.write("Le bruit de l'eau.\n")
@@ -12,5 +12,5 @@
 >>> monfichier.readline()
 'eil étang et\n'
 >>> monfichier.readlines()
-['Une grenouille qui plonge, \n', 'Le bruit de l'eau.\n']
+['Une grenouille qui plonge, \n', "Le bruit de l'eau.\n"]
 >>> monfichier.close()

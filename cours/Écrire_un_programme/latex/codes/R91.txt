@@ -3,4 +3,4 @@
 'C:/Users/OrdiFixe'
 >>> os.chdir("Doc/Python")
 >>> os.getcwd()
-'C:\\//OrdiFixe/Doc/Python'
+'C:/Users/OrdiFixe/Doc/Python'

@@ -46,7 +46,8 @@ Pour calculer la somme des termes d'une liste \py{L}, l'accès aux indices est i
 % [R44]
 \exemple{Espérance d'une variable aléatoire}{R44}
 L'espérance $\mathbb{E}(X)$ d'une variable aléatoire $X$ à valeurs dans $[0, n-1]$ est définie par
-\[ \mathbb{E}(X) = \sum_{i=0}^{n-1} i\, \mathbb{P}(X = x_i), \]
+\[ \mathbb{E}(X) = \sum_{i=0}^{n-1} i\, \mathbb{P}(X = i), \]
+\corrsource
 où $\mathbb{P}(X = i)$ désigne la probabilité que $X$ vaille $i$.
 
 On veut calculer cette espérance lorsque la liste \py{L} contient les probabilités des évènements $X = i$ (\py{L[i]} contient $\mathbb{P}(X = i)$). L'accès aux indices est indispensable : on choisit le parcours \py{for i in range(len(L)):}

@@ -155,6 +155,7 @@ Les \textbf{modules} (ou \textbf{bibliothèques}, ou encore librairies) regroupe
 \begin{syntaxe}{Importer un module}{R79}
 L'importation se fait avec l'instruction \py{import}, qui peut être utilisée de différentes façons :
 \code{R79.py}
+\corrsource
 \end{syntaxe}
 
 % [R80]
@@ -179,7 +180,7 @@ Les bibliothèques \py{random} et \py{numpy.random} permettent de générer des 
 \begin{syntaxe}{Fonctions communes de tirage au hasard}{R83}
 Certaines fonctions sont communes à ces bibliothèques, comme :
 \begin{itemize}
-  \item \py{random()}, qui tire un flottant au hasard dans $[0,1]$ ;
+  \item \py{random()}, qui tire un flottant au hasard dans $[0,1[$ \corrsource ;
   \item \py{choice(L)}, qui tire au hasard un élément de \py{L} ;
   \item \py{shuffle(L)}, qui mélange \py{L}.
 \end{itemize}
@@ -197,7 +198,7 @@ La bibliothèque \py{numpy.random} permet de simuler toutes les lois usuelles (v
 
 % [R86]
 \begin{encadre}{Remarque}
-Les bibliothèques \py{secret} et \py{os} (fonctions \py{getrandom} et \py{urandom}) génèrent du hasard de meilleure qualité, utilisable par exemple pour de la cryptographie.
+Les bibliothèques \py{secrets} \corrsource et \py{os} (fonctions \py{getrandom} et \py{urandom}) génèrent du hasard de meilleure qualité, utilisable par exemple pour de la cryptographie.
 \end{encadre}
 
 % [R87]
@@ -248,7 +249,7 @@ Une fois le travail à effectuer terminé, il ne faut pas oublier de fermer le f
 
 % [R95]
 \begin{encadre}{Mise en garde}
-C'est à ce moment qu'un fichier ouvert en écriture est physiquement créé. Si un fichier portant le même nom est déjà présent à l'endroit choisi, ce dernier sera écrasé sans avertissement.
+Avec l'option \py{"w"}, le fichier est créé dès l'appel de \py{open} : si un fichier portant le même nom est déjà présent à l'endroit choisi, ce dernier sera écrasé sans avertissement. \corrsource C'est à la fermeture que le texte écrit est à coup sûr enregistré.
 \end{encadre}
 
 % [R96]
