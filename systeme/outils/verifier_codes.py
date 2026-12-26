@@ -5,7 +5,7 @@ cours/C/latex/codes/R12.sql sur la base créée par codes/tests/R12.sql (SQLite)
 « -- attendu : [(1, 'a')] » : le résultat attendu de la dernière requête, en Python ;
 codes/R12.txt (pseudo-code, autre langage) n'est jamais exécuté, ni un programme qui commence par « # non exécuté : raison ».
 Chaque programme tourne seul, dans une copie, sans les variables d'environnement, 10 secondes au plus."""
-import ast, glob, os, re, shutil, sqlite3, subprocess, sys, tempfile, time
+import ast, glob, os, re, shutil, site, sqlite3, subprocess, sys, tempfile, time
 
 DELAI = 10
 NOM = re.compile(r"(R\d+)[a-z]?\.(py|sql|txt)")
@@ -26,7 +26,7 @@ def python(d, nom):
             shutil.copy(f"{d}/tests/{nom}", f"{tmp}/{lance}")
         try:
             r = subprocess.run([sys.executable, lance], cwd=tmp, capture_output=True, text=True, timeout=DELAI, stdin=subprocess.DEVNULL,
-                               env={"PATH": os.environ.get("PATH", ""), "HOME": tmp, "MPLBACKEND": "Agg", "PYTHONIOENCODING": "utf-8"})
+                               env={"PATH": os.environ.get("PATH", ""), "HOME": tmp, "PYTHONUSERBASE": site.getuserbase(), "MPLBACKEND": "Agg", "PYTHONIOENCODING": "utf-8"})
         except subprocess.TimeoutExpired:
             return "ÉCHEC", f"ne s'arrête pas en {DELAI} secondes"
     if r.returncode:

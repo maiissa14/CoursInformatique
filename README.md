@@ -9,7 +9,7 @@ Même fonctionnement que ma [bibliothèque de mathématiques](https://github.com
 |---|---|
 | **Niveau** | Programme d'informatique commune des classes préparatoires (MPSI, PCSI, PTSI, MP, PC, PSI, PT), avec des compléments |
 | **Langages** | Python et SQL, avec un peu de Scilab |
-| **En ligne** | Aucun cours pour l'instant ; [18 chapitres prévus](systeme/suivi%20chapitres%20faits%20et%20manquants) |
+| **En ligne** | 1 cours : Écrire un programme ; [18 chapitres prévus](systeme/suivi%20chapitres%20faits%20et%20manquants) |
 | **Outils** | LaTeX, Python, GitHub, Claude Code |
 
 ## Fabriquer un cours
