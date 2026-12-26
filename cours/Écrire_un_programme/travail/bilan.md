@@ -4,11 +4,6 @@
 
 Programmes : 63 ; vérifiés : 25 ; sans test : 0 ; non exécutés : 38 ; en échec : 0
 
-## Questions pour toi
-
-- R160 — exemples/IV.tex — L1 p.7 — avec numpy 2, print(X.valeurs) affiche [np.float64(0.0), np.float64(1.0)] et print(X.proba) de même : garder l'affichage de la source ?
-- L1 — La programmation orientée objet (L1) est absente du programme, sans y être exclue par écrit : elle est gardée comme partie IV. Faut-il la laisser dans ce chapitre ?
-
 Contrôle réussi.
 
 ## Erreurs de fond corrigées : 19

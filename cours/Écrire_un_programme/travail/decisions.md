@@ -12,3 +12,5 @@
 | D9 | toutes | toutes | Indices à partir de 0, borne de droite exclue dans range et dans les tranches |
 | D10 | II | R90, R91, R97, R98, R85 | Programmes liés à un fichier, à un répertoire ou au hasard : non exécutés |
 | D11 | I | R44 | Les lignes 414 à 418 sont des débris de la note 1 : seule la définition de la ligne 420 compte |
+| D12 | IV | toutes | Choix de l'utilisatrice : la programmation orientée objet reste dans ce chapitre |
+| D13 | IV | R160 | Choix de l'utilisatrice : garder l'affichage de la source ([0.0, 1.0]), même si numpy 2 affiche np.float64(0.0) |

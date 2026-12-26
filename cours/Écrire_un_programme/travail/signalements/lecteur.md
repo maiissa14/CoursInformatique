@@ -13,4 +13,3 @@ ERREUR | R114 | - | L2 p.5 | la spécification n'est pas lue par l'interpréteur
 ERREUR | R163 | - | L1 p.8 | 11.__add__(12) | (11).__add__(12) | 11.__add__(12) provoque une erreur de syntaxe, (11).__add__(12) renvoie 23
 ECARTE | L1.19,L1.27,L1.28,L1.36,L1.40,L1.41 | exercices sans corrigé
 ECARTE | L3.84,L3.85,L3.86,L3.87,L3.88,L3.89 | questions du QCM sans corrigé
-QUESTION | L1 | La programmation orientée objet (L1) est absente du programme, sans y être exclue par écrit : elle est gardée comme partie IV. Faut-il la laisser dans ce chapitre ?

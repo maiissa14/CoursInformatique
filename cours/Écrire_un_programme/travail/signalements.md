@@ -50,7 +50,6 @@ COQUILLE | R158 | codes/R158.py | L1 p.7 | np.array([[0,1],[1-p,p]]) | np.array(
 ERREUR | R161 | corps/IV.tex | L1 p.8 | un attribut est recherché au niveau de la sous-classe puis au niveau de la classe | les attributs définis par self dans les constructeurs sont tous rangés dans l'objet : un attribut de même nom créé par la classe fille remplace la valeur donnée par la classe mère | après VariableAleatoire.__init__, une affectation self.n = 10 écrase le nombre de valeurs
 ERREUR | R162 | corps/IV.tex | L1 p.8 | les méthodes spéciales sont définies dans la classe object | certaines seulement le sont (__init__, __repr__, __str__) ; __add__ ne l'est pas | hasattr(object, '__add__') vaut False
 ERREUR | R163 | corps/IV.tex | L1 p.8 | 11.__add__(12) | (11).__add__(12) | 11.__add__(12) provoque une erreur de syntaxe, (11).__add__(12) renvoie 23
-QUESTION | R160 | exemples/IV.tex | L1 p.7 | avec numpy 2, print(X.valeurs) affiche [np.float64(0.0), np.float64(1.0)] et print(X.proba) de même : garder l'affichage de la source ?
 
 ## lecteur
 
@@ -69,4 +68,3 @@ ERREUR | R114 | - | L2 p.5 | la spécification n'est pas lue par l'interpréteur
 ERREUR | R163 | - | L1 p.8 | 11.__add__(12) | (11).__add__(12) | 11.__add__(12) provoque une erreur de syntaxe, (11).__add__(12) renvoie 23
 ECARTE | L1.19,L1.27,L1.28,L1.36,L1.40,L1.41 | exercices sans corrigé
 ECARTE | L3.84,L3.85,L3.86,L3.87,L3.88,L3.89 | questions du QCM sans corrigé
-QUESTION | L1 | La programmation orientée objet (L1) est absente du programme, sans y être exclue par écrit : elle est gardée comme partie IV. Faut-il la laisser dans ce chapitre ?
