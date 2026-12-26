@@ -259,8 +259,8 @@ export class Lighting {
     const lit = this.active;
     // from the shelf to the table with the book, and back
     const goal = app.reader.isOpen && app.reader.phase !== 'closing' ? 1 : 0;
-    if (!lit.length) this.at = goal; // (the next light lit starts where it belongs, no glide)
-    else if (this.at !== goal) this.at = clamp(this.at + (goal ? dt : -dt) / 1.1, 0, 1);
+    if (this.at !== goal) // (la bougie éteinte passe elle aussi de l'étagère à la table)
+      this.at = clamp(this.at + (goal ? dt : -dt) / 1.1, 0, 1);
     let fps = 0;
     for (const s of lit) if (s.update(dt)) fps = Math.max(fps, s.fps);
     if (this.at !== goal) fps = 30;
@@ -350,6 +350,7 @@ export class Lighting {
   /** The room as the lights leave it: what's left of the day, the lamps' own glow in it, and the lamps. */
   share(lit) {
     // by a lamp it is night outside; a candle at a window by day doesn't make it so
+    const { deJour } = this.app;
     let sun = 0;
     for (const s of lit) if (s.day) sun = Math.max(sun, s.dim);
     let lamp = 0;
@@ -360,6 +361,7 @@ export class Lighting {
     let g = 1;
     let b = 1;
     for (const s of lit) {
+      if (deJour && s.id === 'candle') continue; // (en plein jour, une bougie n'assombrit pas la pièce)
       if (s.day) {
         day *= lerp(1, s.night, s.dim);
         r = lerp(r, s.tint[0], s.dim);
@@ -415,7 +417,7 @@ export class Lighting {
       const size = s.size * s.scale * (s.far || 1);
       if (_a.set(P.x, P.y, P.z).distanceToSquared(s.pos) > (s.far ? 40 : 0.004)) moved = true;
       if (moved || Math.abs(P.w - size) > 0.01) P.set(s.pos.x, s.pos.y, s.pos.z, size);
-      const k = s.power * lerp(s.shelfK, 1, e1) * (s.scale * (s.far || 1)) ** 2;
+      const k = (deJour && s.id === 'candle' ? 0.22 : 1) * s.power * lerp(s.shelfK, 1, e1) * (s.scale * (s.far || 1)) ** 2;
       C.set(s.color.r * k, s.color.g * k, s.color.b * k);
     });
     // (the ground's light is worked out for the levels there are, and for the lamps that burn)

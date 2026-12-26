@@ -6,6 +6,11 @@
 <title>Bibliothèque d'informatique</title>
 <meta name="description" content="Cours d'informatique sur les étagères d'une bibliothèque en 3D.">
 <meta name="theme-color" content="#e6e3db">
+<script>
+// avant tout affichage : l'écran de chargement prend le fond choisi, ou celui de l'appareil
+try { const m = localStorage.getItem('folio-info.mur'); if (m && m !== 'auto') document.documentElement.dataset.mur = m; } catch {}
+document.querySelector('meta[name="theme-color"]').content = (document.documentElement.dataset.mur || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'light' ? '#ffffff' : '#000000';
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -36,6 +41,7 @@
     <button type="button" class="ib r" id="rb-close" data-i="left" data-n="Back to the shelf"></button>
     <button type="button" class="ib" id="now-btn" data-i="index" data-n="All books"></button>
     <button type="button" class="ib" id="find-btn" data-i="loupe" data-n="Search"></button>
+    <button type="button" class="ib s" id="rev-btn" data-i="boite" data-n="Révisions"></button>
     <button type="button" class="ib s" id="sort-btn" data-i="arrange" data-n="Arrange the shelf" aria-haspopup="true" aria-expanded="false"></button>
   </div>
   <button type="button" id="bar-name" hidden></button>

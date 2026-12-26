@@ -534,9 +534,14 @@ export class Shelf {
     return this.entries.length;
   }
 
+  /** Avant le premier livre (place −1) se trouve la boîte des révisions (boite.js). */
+  get premier() {
+    return this.app.boite && this.mode === 'row' && this.entries.length ? -1 : 0;
+  }
+
   select(i, { instant = false } = {}) {
     if (!this.entries.length) return;
-    i = clamp(Math.round(i), 0, this.entries.length - 1);
+    i = clamp(Math.round(i), this.premier, this.entries.length - 1);
     this.pTarget = i;
     this.gliding = true;
     if (instant) {
@@ -565,7 +570,7 @@ export class Shelf {
   wheel(delta) {
     if (!this.entries.length) return;
     this.gliding = false;
-    this.pTarget = clamp(this.pTarget + delta * 0.0042, -0.35, this.entries.length - 1 + 0.35);
+    this.pTarget = clamp(this.pTarget + delta * 0.0042, this.premier - 0.35, this.entries.length - 1 + 0.35);
     clearTimeout(this.wheelTimer);
     this.wheelTimer = setTimeout(() => {
       this.select(Math.round(this.pTarget));
@@ -583,7 +588,7 @@ export class Shelf {
     if (!this.dragging) return;
     const worldPerPx = this.app.worldPerPx(SHELF_Z);
     const pitch = 3.06; // world units per spine
-    this.pTarget = clamp(this.dragP0 - (dxPx * worldPerPx) / pitch, -0.45, this.entries.length - 1 + 0.45);
+    this.pTarget = clamp(this.dragP0 - (dxPx * worldPerPx) / pitch, this.premier - 0.45, this.entries.length - 1 + 0.45);
     this.app.invalidate();
   }
 
@@ -821,6 +826,10 @@ export class Shelf {
         foot.value = this.lift && this.lift.entry === e ? -1e4 : e.box.y0;
       });
     }
+    if (app.boite && app.boite.ombre) {
+      all.push(app.boite.ombre);
+      sum = (sum * 31 + app.boite.ombre.x * 7.13 + app.boite.ombre.z * 5.39 + app.boite.ombre.y0) % 1e9;
+    }
     const h = this.hiddenEntry;
     if (h && h.mats) {
       for (const g of h.mats.gates.gateT.value) g.set(0, 0);
@@ -868,6 +877,7 @@ export class Shelf {
       }
     }
     const pc = clamp(row.p, 0, n - 1);
+    const avant = this.premier < 0 && current ? clamp(-row.p, 0, 1) : 0; // en chemin vers la boîte
 
     // selection follows the nearest book
     if (current) {
@@ -884,7 +894,7 @@ export class Shelf {
     const faceAllowed = current && !this.lift;
     for (let i = 0; i < n; i++) {
       const e = row.entries[i];
-      const f = faceAllowed ? smoothstep(0, 1, clamp(1 - Math.abs(i - pc), 0, 1)) : 0;
+      const f = faceAllowed ? smoothstep(0, 1, clamp(1 - Math.abs(i - pc + avant), 0, 1)) : 0;
       const target = (Math.PI / 2) * (1 - f);
       const prev = e.yaw;
       e.yaw = dt > 0 ? smoothDamp(e.yaw, target, e.yawV, smoothT, dt) : target;
@@ -918,10 +928,17 @@ export class Shelf {
     const cx = centers[i0] + (centers[i1] - centers[i0]) * fr;
     const gap = current ? this.openGapWidth * this.openGap : 0;
     const sel = row.selected;
+    const boite = this.premier < 0 && current ? app.boite : null;
+    let vers = 0;
+    if (boite) {
+      const recule = row.entries[0].footprint / 2 + boite.largeur / 2 + 1.1;
+      vers = avant * recule;
+      boite.poser(centers[0] - recule - cx + vers - gap, SHELF_Z + FACE_PULL);
+    }
     for (let i = 0; i < n; i++) {
       const e = row.entries[i];
       e.row = ri;
-      let xi = centers[i] - cx;
+      let xi = centers[i] - cx + vers;
       if (gap > 0 && i !== sel) xi += i < sel ? -gap : gap;
       const face = Math.cos(e.yaw);
       // the front-most face of every book sits on the shelf line (spines, or the cover when face-out);
@@ -1007,7 +1024,7 @@ export class Shelf {
   /** What is under the pointer: a book ({ entry }), a section label ({ tab }) or a shelf's plate ({ plate }). */
   pick(ndc) {
     this.raycaster.setFromCamera(ndc, this.app.camera);
-    const objs = [];
+    const objs = this.app.boite ? this.app.boite.pickables() : [];
     for (const row of this.rows) {
       for (const e of row.entries) if (e.slot.visible && e.model) objs.push(...e.model.pickables());
       if (row.deco) {
@@ -1023,6 +1040,7 @@ export class Shelf {
       return { tab: { row, section: row.sections[u.tab.section] } };
     }
     if (u.plate) return { plate: u.plate };
+    if (u.boite) return { boite: true };
     return { entry: u.entry, object: hit.object, point: hit.point };
   }
 

@@ -3,7 +3,7 @@
 Chaque dossier de bibliotheque/ est une étagère, chaque PDF dedans est un livre.
 titre.txt : première ligne le titre, deuxième ligne le nom affiché dessous.
 """
-import hashlib, json, pathlib, re, shutil, sys, unicodedata
+import hashlib, json, pathlib, re, shutil, subprocess, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 SRC = ROOT / 'bibliotheque'
@@ -20,9 +20,39 @@ def order(path):
     return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', plain)]
 
 
+# Toutes les pages de révision sont refaites avec la page commune du moment : un cours écrit plus tôt a aussi les nouveautés
+# (rien à faire tant qu'aucun cours d'informatique n'a ses révisions)
+REVISIONS = ROOT / 'systeme' / 'outils' / 'revisions' / 'construire.py'
+if REVISIONS.exists():
+    subprocess.run([sys.executable, str(REVISIONS)], check=False)
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(ROOT / 'systeme' / 'site', OUT)
 (OUT / 'cours').mkdir()
+
+# La liste des cours à réviser vient des réglages de chacun : plusieurs cours peuvent être ajoutés en même temps sans que
+# l'un efface l'autre.
+pages = {}
+for f in sorted((ROOT / 'systeme' / 'outils' / 'revisions' / 'cours').glob('*/cours.json')):
+    c = json.loads(f.read_text(encoding='utf-8'))
+    if c.get('publie') and (OUT / 'revisions' / f.parent.name / 'index.html').exists():
+        pages[c['livre']] = f.parent.name
+(OUT / 'revisions').mkdir(exist_ok=True)
+(OUT / 'revisions' / 'cours.json').write_text(json.dumps(pages, ensure_ascii=False), encoding='utf-8')
+
+# Un navigateur garde les fichiers dix minutes ou plus : js/ et css/ portent donc l'empreinte de leur contenu
+# (js-1a2b3c4d/), et une nouvelle version n'est jamais mélangée à l'ancienne. version.txt permet à une page restée
+# ouverte de voir qu'elle a changé (js/version.js).
+empreinte = hashlib.sha256()
+for f in sorted(p for d in ('js', 'css', 'revisions') for p in (OUT / d).rglob('*') if p.is_file()) + [OUT / 'index.html']:
+    empreinte.update(f.relative_to(OUT).as_posix().encode() + f.read_bytes())
+version = empreinte.hexdigest()[:10]
+page = (OUT / 'index.html').read_text(encoding='utf-8')
+for d in ('js', 'css'):
+    assert f'"{d}/' in page, f'index.html ne charge plus rien de {d}/'
+    (OUT / d).rename(OUT / f'{d}-{version}')
+    page = page.replace(f'"{d}/', f'"{d}-{version}/')
+(OUT / 'index.html').write_text(page, encoding='utf-8')
+(OUT / 'version.txt').write_text(version, encoding='utf-8')
 
 shelves = []
 for folder in sorted((p for p in SRC.iterdir() if p.is_dir() and not p.name.startswith('.')), key=order):

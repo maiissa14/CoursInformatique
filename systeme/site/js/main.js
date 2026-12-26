@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Shelf, SHELF_Z } from './shelf.js';
 import { Reader } from './reader.js';
 import { Lighting } from './lighting.js';
-import { Palette, WALLS } from './palette.js';
+import { Palette, WALLS, murDe, quandAppareilChange } from './palette.js';
 import { Stage } from './stage.js';
 import { LampShow } from './lampshow.js';
 import { Titles } from './titles.js';
@@ -13,6 +13,8 @@ import { loadBindings, setDefaultBinding } from './binding.js';
 import { restyleBookMaterials } from './book3d.js';
 import { UI } from './ui.js';
 import { syncCatalogue, finChargement } from './bibliotheque.js';
+import { Boite } from './boite.js';
+import { suivreVersion } from './version.js';
 import { Loupe } from './loupe.js';
 import * as store from './store.js';
 import { makeBackup, openBackup, restoreBackup } from './backup.js';
@@ -104,7 +106,15 @@ class App {
     this.livingWear = loadLivingWear(); // books wear as you read them (an option in Settings)
     this.strongThrough = loadStrongThrough(); // the other side's print shows more than it would (another)
     this.handledCache = new WeakMap();
-    this.theme = WALLS.some((w) => w.key === pref('theme', 'color')) ? pref('theme', 'color') : 'color';
+    // (sous l'ancienne clé « theme » restaient des choix d'avant le mode automatique : on n'en tient pas compte)
+    this.mur = WALLS.some((w) => w.key === pref('mur', 'auto')) ? pref('mur', 'auto') : 'auto';
+    this.theme = murDe(this.mur);
+    // l'appareil passe en clair ou en sombre : le site suit, même si le changement a eu lieu pendant qu'on était ailleurs
+    const suivre = () => this.lighting && this.mur === 'auto' && murDe('auto') !== this.theme && this.setWall('auto');
+    quandAppareilChange(suivre);
+    for (const quand of ['focus', 'pageshow']) window.addEventListener(quand, suivre);
+    document.addEventListener('visibilitychange', suivre);
+    this.lumiereChoisie = pref('lumiere', '0') === '1';
     this.dirty = 3;
     this.lastT = performance.now() / 1000;
     this.pending = null;
@@ -128,6 +138,7 @@ class App {
     this.initScene();
     this.ui = new UI(this);
     this.shelf = new Shelf(this);
+    this.boite = new Boite(this); // les révisions, au début de la rangée
     this.reader = new Reader(this);
     this.lighting = new Lighting(this);
     this.magnifier = new Loupe();
@@ -144,12 +155,14 @@ class App {
     syncCatalogue(this)
       .catch((err) => console.error('catalogue', err))
       .finally(() => {
-        this.lighting.restore();
+        if (this.lumiereChoisie) this.lighting.restore();
+        else this.eclairer();
         this.ui.syncLight(this.lighting);
         const e = this.shelf.entries[this.shelf.selected];
         if (e && !this.reader.isOpen) this.setTheme(e.look);
         this.invalidate();
         finChargement();
+        suivreVersion(() => !this.reader.isOpen && !this.boite.page);
       });
     requestAnimationFrame((t) => this.frame(t));
     setTimeout(() => this.reader.warm(), 1500); // the open book's parts and shaders, before the first one opens
@@ -465,7 +478,7 @@ class App {
   arrange(selectId = null, { animate = false } = {}) {
     const L = arrangeLayout(this.metas, { group: this.group, order: this.sort, reverse: this.reverse, shelves: this.shelves, marks: this.marks });
     this.shelf.setLayout(L, selectId, { animate });
-    this.titles.set(this.shelf.entries.map((e) => e.meta));
+    this.titrer(this.shelf.entries.map((e) => e.meta));
     this.ui.setSortLabel(this.arrangeLabel());
   }
 
@@ -599,7 +612,7 @@ class App {
     else {
       const cur = this.currentMeta();
       this.arrange(cur && cur.id);
-      this.titles.set(this.shelf.entries.map((e) => e.meta));
+      this.titrer(this.shelf.entries.map((e) => e.meta));
       this.invalidate();
     }
   }
@@ -754,8 +767,13 @@ class App {
     this.invalidate();
   }
 
+  /** Les titres derrière les livres, avec celui de la boîte en premier. */
+  titrer(metas) {
+    this.titles.set(metas.length ? [{ id: 'boite', title: 'Révisions' }, ...metas] : metas);
+  }
+
   onRowChange(row) {
-    this.titles.set(row.entries.map((e) => e.meta));
+    this.titrer(row.entries.map((e) => e.meta));
     if (!row.entries.length) this.ui.setShelfName('');
   }
 
@@ -776,7 +794,7 @@ class App {
     clearTimeout(this.paperPrepT);
     const type = this.paperFor(entry.meta).type;
     this.paperPrepT = setTimeout(() => this.shared.paper.prepare(type), 2500);
-    this.ui.setShelfName(entry.meta.shelfName);
+    this.ui.setShelfName(this.boite.survol ? '' : entry.meta.shelfName);
     if (this.theme === 'color') this.setTheme(entry.look);
   }
 
@@ -787,13 +805,47 @@ class App {
     this.invalidate();
   }
 
+  /** Fond clair : il fait jour, et la bougie qui brûle n'y change rien (une lampe allumée, si). */
+  get deJour() {
+    return this.theme === 'light' && !this.lighting.room;
+  }
+
+  /** Tant qu'on n'a pas choisi soi-même : la bougie allumée, sur fond clair comme sur fond sombre. */
+  eclairer() {
+    if (this.lumiereChoisie) return;
+    const L = this.lighting;
+    // le soir, la lueur de la cheminée en plus ; en plein jour, la bougie seule
+    if (this.theme !== 'light') {
+      L.toggle('fire', true);
+      if (!L.source('fire').isBurning) L.source('fire').start(Infinity);
+    } else if (L.room) L.toggle(L.room, false);
+    if (!L.candleLit) L.lightCandle(this.ui.minutes);
+    L.dayMoved = true;
+    this.ui.syncLight(L);
+    this.invalidate();
+  }
+
+  /** Une lampe touchée : l'éclairage ne suit plus le fond. */
+  choisirLumiere() {
+    this.lumiereChoisie = true;
+    setPref('lumiere', '1');
+  }
+
   /** The wall: plaster ('light'), black ('dark'), or the colour of the book you are at ('color'). */
   setWall(theme) {
-    this.theme = theme;
-    setPref('theme', theme);
+    const avant = this.theme;
+    this.mur = theme;
+    this.theme = murDe(theme);
+    setPref('mur', theme);
+    if (this.theme !== avant) {
+      // une lampe choisie vaut pour le fond d'alors, pas pour le suivant
+      this.lumiereChoisie = false;
+      setPref('lumiere', '0');
+    }
     const e = this.shelf.entries[this.shelf.selected];
     this.setTheme(this.reader.isOpen ? this.reader.entry.look : e && e.look);
     this.shelf.setPlank(this.plank, this.theme === 'dark');
+    this.eclairer();
   }
 
   selectBook(id) {
@@ -803,6 +855,7 @@ class App {
 
   openSelected() {
     if (this.reader.isOpen || !this.shelf.entries.length) return;
+    if (this.shelf.pTarget < -0.5) return void this.boite.aller();
     const e = this.shelf.entries[this.shelf.selected];
     if (!e) return;
     this.ui.closePanel();
@@ -864,7 +917,7 @@ class App {
     await store.putBook(meta);
     if (retexture) {
       this.shelf.refreshEntry(meta);
-      this.titles.set(this.shelf.entries.map((e) => e.meta));
+      this.titrer(this.shelf.entries.map((e) => e.meta));
     }
     this.invalidate();
   }
@@ -1409,6 +1462,7 @@ class App {
     this.clearPeek();
     const hit = this.shelf.pick(this.ndc(e.clientX, e.clientY));
     if (!hit) return;
+    if (hit.boite) return void this.boite.aller();
     if (hit.tab) return void this.shelf.select(hit.tab.section.from);
     if (hit.plate) return void this.ui.openShelfPanel(hit.plate.row);
     if (hit.entry.row !== this.shelf.r) {
@@ -1445,7 +1499,7 @@ class App {
       changed = [res.entry.meta];
     }
     if (newSection && !changed.includes(meta)) changed.push(meta);
-    this.titles.set(this.shelf.entries.map((x) => x.meta));
+    this.titrer(this.shelf.entries.map((x) => x.meta));
     if (newSection) {
       // a section may have emptied: stand the shelf again from the books
       this.arrange(meta.id, { animate: true });
@@ -1479,6 +1533,12 @@ class App {
   onKey(e) {
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    // Effacer fait comme Échap, qui ferait aussi quitter le plein écran
+    if (e.key === 'Backspace') {
+      e.preventDefault();
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      return;
+    }
     if (this.reader.isOpen && !READING_KEYS.has(e.key)) this.ui.pokeChrome();
     if (e.key === 'Escape') {
       if (this.ui.escape()) return;
@@ -1551,6 +1611,8 @@ class App {
       const dt = sec / n;
       this.clock += dt;
       this.shelf.update(dt);
+      this.boite.update(dt);
+      this.titles.update(dt, this.shelf.p + 1);
       this.reader.update(dt, this.clock);
       this.lighting.update(dt);
       this.palette.update(dt, this.lighting.evening);
@@ -1572,8 +1634,10 @@ class App {
     if (this.strain > 0.5) this.lightRate = 15; // (this device can't draw them faster without working hard all the time)
     this.clock += dt;
 
+    if (this.boite.cache) return; // (une page de révision couvre tout)
     let busy = false;
     if (this.shelf.update(dt)) busy = true;
+    if (this.boite.update(dt)) busy = true;
     if (this.reader.update(dt, this.clock)) busy = true;
     if (this.magnifier.enabled && this.magnifier.update(dt)) busy = true;
     const lightFps = this.lighting.update(dt);
@@ -1593,7 +1657,7 @@ class App {
       }
     }
 
-    if (this.titles.update(dt, this.shelf.p)) busy = true;
+    if (this.titles.update(dt, this.shelf.p + 1)) busy = true;
     if (this.peek) this.placePeek();
 
     // camera: zoom/pan while reading

@@ -553,8 +553,9 @@ function labelOf(look, seed) {
   const best = [...LEATHERS].sort((p, q) => far(q) - far(p));
   return best[Math.floor(hash01(seed, 5) * 2)];
 }
-const GOLD = '#d9ab5f';
-const foilOf = (look) => (luminance(look.cloth) < 0.3 ? look.accent : look.ink);
+// tout est frappé en blanc (un rien bleuté : la flamme le jaunit)
+export const BLANC = '#f3f5ff';
+const foilOf = () => BLANC;
 
 /** What stamps a spine: how its styles are called by the ones who look after a book's details (ui.js). */
 export const SPINES = [
@@ -698,7 +699,7 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
     put(T, a + (to - a - T.long) / 2);
   }
   x.restore();
-  return stamped(x, { cloth: look.cloth, foil: label ? GOLD : foilOf(look), label: label || (matiere && matiere.couleur) }, aniso);
+  return stamped(x, { cloth: look.cloth, foil: BLANC, label: label || (matiere && matiere.couleur) }, aniso);
 }
 
 // ------------------------------------------------------------------ the cover
@@ -801,4 +802,24 @@ export function coverArt(meta, look, W, H, aniso, res = 72) {
     die.draw(x, Math.min(r, 0.7 * k), false);
   }
   return stamped(x, { cloth: look.cloth, foil: foilOf(look) }, aniso);
+}
+
+// ------------------------------------------------------------------ la boîte des révisions
+/** Une face de la boîte (W × H cm) : un cadre fin, doublé d'un filet pressé à froid ; deux filets sur le couvercle. */
+export function boiteArt(part, look, W, H, aniso, res = 72) {
+  const x = sheet(W, H, Math.min(res, 1024 / W));
+  const cadre = (d, w, c) => {
+    coat(x, c);
+    x.lineWidth = w;
+    x.lineJoin = 'miter';
+    x.strokeRect(d, d, W - 2 * d, H - 2 * d);
+  };
+  if (part === 'couvercle') {
+    coat(x, FOIL);
+    for (const y of [0.5, H - 0.5]) x.fillRect(0, y - 0.022, W, 0.045);
+  } else {
+    cadre(0.6, 0.045, FOIL);
+    cadre(0.82, 0.05, BLIND);
+  }
+  return stamped(x, { cloth: look.cloth, foil: BLANC }, aniso);
 }
