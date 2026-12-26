@@ -2,7 +2,7 @@
 
 163 notions, dont 1 hors programme ; 0 figures.
 
-Programmes : 63 ; vérifiés : 25 ; sans test : 0 ; non exécutés : 38 ; en échec : 0
+Programmes : 63 ; vérifiés : 23 ; sans test : 0 ; non exécutés : 40 ; en échec : 0
 
 ## Questions pour toi
 
@@ -103,7 +103,7 @@ Contrôle réussi.
 
 ## Autres remarques des agents (hors format) : 0
 
-## Programmes non exécutés ou sans vérification : 38
+## Programmes non exécutés ou sans vérification : 40
 
 - R4.txt : pseudo-code ou autre langage
 - R17.txt : pseudo-code ou autre langage
@@ -134,13 +134,27 @@ Contrôle réussi.
 - R117.txt : pseudo-code ou autre langage
 - R122.txt : pseudo-code ou autre langage
 - R143.txt : pseudo-code ou autre langage
+- R144.py : module numpy non installé
 - R146.txt : pseudo-code ou autre langage
 - R147.txt : pseudo-code ou autre langage
 - R149.txt : pseudo-code ou autre langage
 - R151.txt : pseudo-code ou autre langage
 - R151b.txt : pseudo-code ou autre langage
 - R153.txt : pseudo-code ou autre langage
+- R158.py : module numpy non installé
 - R159.txt : pseudo-code ou autre langage
 - R160.txt : pseudo-code ou autre langage
 - R160b.txt : pseudo-code ou autre langage
 
+## Publication
+
+PDF non publié, la compilation a échoué :
+
+```
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+Error 256 (driver return code) generating output;
+file main.pdf may not be valid.
+Transcript written on main.log.
+```
