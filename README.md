@@ -9,7 +9,7 @@ Même fonctionnement que ma [bibliothèque de mathématiques](https://github.com
 |---|---|
 | **Niveau** | Programme d'informatique commune des classes préparatoires (MPSI, PCSI, PTSI, MP, PC, PSI, PT), avec des compléments |
 | **Langages** | Python et SQL, avec un peu de Scilab |
-| **En ligne** | Aucun cours pour l'instant ; [46 chapitres prévus](systeme/suivi%20chapitres%20faits%20et%20manquants) |
+| **En ligne** | Aucun cours pour l'instant ; [18 chapitres prévus](systeme/suivi%20chapitres%20faits%20et%20manquants) |
 | **Outils** | LaTeX, Python, GitHub, Claude Code |
 
 ## Fabriquer un cours
@@ -19,7 +19,7 @@ Même fonctionnement que ma [bibliothèque de mathématiques](https://github.com
 3. Dans Claude Code, sur ce dépôt :
 
    ```
-   Suis prompts/PILOTE_COORDINATEUR.md. Chapitre : dijkstra. Titre : Dijkstra. Niveau : 1.
+   Suis prompts/PILOTE_COORDINATEUR.md. Chapitre : plus_courts_chemins. Titre : Plus courts chemins. Niveau : 1.
    ```
 
    Niveau : `1` = 1re année, `2` = 2e année, `1/2` = les deux.
@@ -65,7 +65,7 @@ Dans [`bibliotheque/`](bibliotheque/), **un dossier est une matière, un PDF est
 | Ajouter un cours | Ouvrir le dossier de la matière, puis **Add file → Upload files** |
 | Mettre à jour un cours | Déposer le nouveau PDF au même endroit avec **exactement le même nom** |
 | Retirer un cours | Ouvrir le PDF, puis **··· → Delete file** |
-| Créer une matière | Dans `bibliotheque/`, **Add file → Create new file**, et taper `13 - Réseaux/.gitkeep` |
+| Créer une matière | Dans `bibliotheque/`, **Add file → Create new file**, et taper `8 - Réseaux/.gitkeep` |
 | Changer le titre ou le nom affiché | Modifier `bibliotheque/titre.txt` (ligne 1 : titre, ligne 2 : nom) |
 
 Le numéro devant le nom du dossier fixe l'ordre et ne s'affiche pas. Les couleurs et les emblèmes sont dans

@@ -1,83 +1,40 @@
-Chapitres d'informatique
+Chapitres d'informatique : 18 chapitres, 46 sujets (I1 à I46)
 
 MACHINE ET NOMBRES
 
-* [ ]	1. Architecture
-* [ ]	2. Système d'exploitation
-* [ ]	3. Entiers
-* [ ]	4. Flottants
+* [ ]	1. Architecture et système d'exploitation (I1 Architecture, I2 Système d'exploitation)
+* [ ]	2. Représentation des nombres (I3 Entiers, I4 Flottants)
 
-BASES DE PYTHON
+PROGRAMMATION PYTHON
 
-* [ ]	5. Prise en main
-* [ ]	6. Variables et fonctions
-* [ ]	7. Conditions et itérations
-* [ ]	8. Boucles imbriquées
-* [ ]	9. Modules
+* [ ]	3. Bases de Python (I5 Prise en main, I6 Variables et fonctions, I7 Conditions et itérations, I8 Boucles imbriquées, I9 Modules)
+* [ ]	4. Structures de données et fichiers (I10 Chaînes, listes, tableaux, I11 Piles, files, dictionnaires, I12 Fichiers)
+* [ ]	5. Écrire un programme (I13 Représentation graphique, I14 Objet, I15 Écriture d'un programme)
 
-DONNÉES ET FICHIERS
+ALGORITHMIQUE
 
-* [ ]	10. Chaînes, listes, tableaux
-* [ ]	11. Piles, files, dictionnaires
-* [ ]	12. Fichiers
-
-PROGRAMMATION
-
-* [ ]	13. Représentation graphique
-* [ ]	14. Objet
-* [ ]	15. Écriture d'un programme
-
-PREUVE ET COMPLEXITÉ
-
-* [ ]	16. Terminaison et correction
-* [ ]	17. Complexité
-
-RECHERCHE ET TRIS
-
-* [ ]	18. Recherche dans une liste
-* [ ]	19. Tris naïfs
-* [ ]	20. Dichotomie
-
-RÉCURSIVITÉ ET STRATÉGIES
-
-* [ ]	21. Récursivité
-* [ ]	22. Diviser pour régner
-* [ ]	23. Produit rapide et sélection
-* [ ]	24. Gloutons
-* [ ]	25. Programmation dynamique
+* [ ]	6. Terminaison, correction et complexité (I16 Terminaison et correction, I17 Complexité)
+* [ ]	7. Recherche, tris et tas (I18 Recherche dans une liste, I19 Tris naïfs, I20 Dichotomie, I33 Tas)
+* [ ]	8. Récursivité et diviser pour régner (I21 Récursivité, I22 Diviser pour régner, I23 Produit rapide et sélection)
+* [ ]	9. Gloutons et programmation dynamique (I24 Gloutons, I25 Programmation dynamique)
+* [ ]	10. Recherche de motif, codage et cryptographie (I32 Recherche de motif, I35 Codage et cryptographie)
+* [ ]	11. Images (I34)
 
 GRAPHES
 
-* [ ]	26. Vocabulaire
-* [ ]	27. Parcours
-* [ ]	28. Connexité
-* [ ]	29. Tri topologique
-* [ ]	30. Bellman-Ford
-* [ ]	31. Dijkstra
-
-ALGORITHMES DIVERS
-
-* [ ]	32. Recherche de motif
-* [ ]	33. Tas
-* [ ]	34. Images
-* [ ]	35. Codage et cryptographie
+* [ ]	12. Graphes : vocabulaire, parcours et connexité (I26 Vocabulaire, I27 Parcours, I28 Connexité, I29 Tri topologique)
+* [ ]	13. Plus courts chemins (I30 Bellman-Ford, I31 Dijkstra)
 
 BASES DE DONNÉES
 
-* [ ]	36. Modèle relationnel
-* [ ]	37. Requêtes
-* [ ]	38. Création et gestion
+* [ ]	14. Bases de données et SQL (I36 Modèle relationnel, I37 Requêtes, I38 Création et gestion)
 
-IA ET JEUX
+INTELLIGENCE ARTIFICIELLE ET JEUX
 
-* [ ]	39. Jeux à deux joueurs
+* [ ]	15. Jeux à deux joueurs (I39)
 
 CALCUL NUMÉRIQUE
 
-* [ ]	40. Intégrales
-* [ ]	41. Équations
-* [ ]	42. Euler
-* [ ]	43. Gauss
-* [ ]	44. Algorithmique numérique
-* [ ]	45. Scilab
-* [ ]	46. Projets
+* [ ]	16. Intégrales, équations et méthode d'Euler (I40 Intégrales, I41 Équations, I42 Euler)
+* [ ]	17. Pivot de Gauss et algorithmique numérique (I43 Gauss, I44 Algorithmique numérique)
+* [ ]	18. Scilab et projets (I45 Scilab, I46 Projets)

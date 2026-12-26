@@ -22,13 +22,13 @@ const MATIERES = {
     x.lineWidth = 0.11; for (const k of [-0.32, 0, 0.32]) for (const m of [-1, 1]) { x.beginPath(); x.moveTo(m * 0.6, k); x.lineTo(m * 0.95, k); x.moveTo(k, m * 0.6); x.lineTo(k, m * 0.95); x.stroke(); }
   } },
   // l'invite de Python : >_
-  'Bases de Python': { couleur: '#2f86d6', dessin(x) {
+  'Programmation Python': { couleur: '#2f86d6', dessin(x) {
     x.lineJoin = 'miter'; x.lineWidth = 0.2; x.beginPath(); x.moveTo(-0.78, -0.62); x.lineTo(-0.1, 0); x.lineTo(-0.78, 0.62); x.stroke();
     x.lineWidth = 0.17; x.beginPath(); x.moveTo(0.05, 0.6); x.lineTo(0.85, 0.6); x.stroke();
     dot(x, -0.78, -0.62, 0.15); dot(x, -0.78, 0.62, 0.15);
   } },
   // un organigramme : une question, deux branches
-  'Programmation': { couleur: '#2fa866', dessin(x) {
+  'Algorithmique': { couleur: '#2fa866', dessin(x) {
     losange(x, 0, -0.42, 0.52);
     x.lineJoin = 'miter'; x.lineWidth = 0.12; for (const m of [-1, 1]) { x.beginPath(); x.moveTo(m * 0.4, -0.42); x.lineTo(m * 0.74, -0.42); x.lineTo(m * 0.74, 0.5); x.stroke(); dot(x, m * 0.74, 0.62, 0.22); }
   } },
@@ -45,7 +45,7 @@ const MATIERES = {
     for (const m of [-1, 1]) { x.beginPath(); x.moveTo(m * 0.68, -0.6); x.lineTo(m * 0.68, 0.6); x.stroke(); }
   } },
   // un arbre de jeu : une position, ses coups, leurs réponses
-  'IA et jeux': { couleur: '#9a55cf', dessin(x) {
+  'Intelligence artificielle et jeux': { couleur: '#9a55cf', dessin(x) {
     x.lineWidth = 0.09;
     for (const m of [-1, 1]) { x.beginPath(); x.moveTo(0, -0.75); x.lineTo(m * 0.48, 0); x.stroke(); for (const k of [-1, 1]) { x.beginPath(); x.moveTo(m * 0.48, 0); x.lineTo(m * 0.48 + k * 0.27, 0.7); x.stroke(); dot(x, m * 0.48 + k * 0.27, 0.72, 0.15); } dot(x, m * 0.48, 0, 0.18); }
     losange(x, 0, -0.72, 0.3);
@@ -55,29 +55,6 @@ const MATIERES = {
     x.lineJoin = 'miter'; x.lineWidth = 0.09; [0.42, 0.74, 1.06].forEach((h, i) => x.strokeRect(-0.75 + i * 0.5, 0.75 - h, 0.5, h));
     x.lineWidth = 0.13; x.beginPath(); x.moveTo(-0.9, 0.42); x.bezierCurveTo(-0.3, 0.2, 0.1, -0.35, 0.85, -0.8); x.stroke();
     dot(x, -0.9, 0.42, 0.13); dot(x, 0.85, -0.8, 0.13);
-  } },
-  // une feuille et ses lignes
-  'Données et fichiers': { couleur: '#7fb2e5', dessin(x) {
-    x.lineJoin = 'miter'; x.lineWidth = 0.13; x.beginPath(); for (const [a, b] of [[-0.62, -0.9], [0.22, -0.9], [0.62, -0.5], [0.62, 0.9], [-0.62, 0.9]]) x.lineTo(a, b); x.closePath(); x.stroke();
-    x.lineWidth = 0.12; for (const y of [-0.3, 0.1, 0.5]) { x.beginPath(); x.moveTo(-0.32, y); x.lineTo(0.32, y); x.stroke(); }
-  } },
-  // vérifié : une coche dans un cercle
-  'Preuve et complexité': { couleur: '#e8743b', dessin(x) {
-    x.lineWidth = 0.12; x.beginPath(); x.arc(0, 0, 0.88, 0, TAU); x.stroke();
-    x.lineJoin = 'miter'; x.lineWidth = 0.2; x.beginPath(); x.moveTo(-0.42, 0.02); x.lineTo(-0.1, 0.36); x.lineTo(0.46, -0.36); x.stroke();
-  } },
-  // des barres triées
-  'Recherche et tris': { couleur: '#8dbb2f', dessin(x) {
-    [0.45, 0.85, 1.25, 1.65].forEach((h, i) => x.fillRect(-0.86 + i * 0.46, 0.82 - h, 0.32, h));
-  } },
-  // le même motif, de plus en plus petit
-  'Récursivité et stratégies': { couleur: '#c94fb0', dessin(x) {
-    x.lineJoin = 'miter'; x.lineWidth = 0.12; for (const [r, k] of [[0.95, 0], [0.62, 0], [0.32, 1]]) { if (k) losange(x, 0, 0, r); else { x.beginPath(); for (const [u, v] of [[0, -r], [r, 0], [0, r], [-r, 0]]) x.lineTo(u, v); x.closePath(); x.stroke(); } }
-  } },
-  // une clé
-  'Algorithmes divers': { couleur: '#b98a5a', dessin(x) {
-    x.lineWidth = 0.16; x.beginPath(); x.arc(-0.5, 0, 0.36, 0, TAU); x.stroke();
-    x.lineJoin = 'miter'; x.beginPath(); x.moveTo(-0.14, 0); x.lineTo(0.92, 0); x.moveTo(0.84, 0); x.lineTo(0.84, 0.4); x.moveTo(0.5, 0); x.lineTo(0.5, 0.32); x.stroke();
   } },
   // une étoile : ce qui vient d'arriver
   'Nouveaux cours': { couleur: '#e8e0cc', dessin(x) {
