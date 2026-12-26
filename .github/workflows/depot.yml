@@ -1,0 +1,44 @@
+name: Ranger les sources déposées
+
+on:
+  push:
+    branches: [main]
+    paths: ['sources/**']
+  workflow_dispatch:
+    inputs:
+      chapitre:
+        description: "Nom du dossier du chapitre à ranger"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: depot
+  cancel-in-progress: false
+
+jobs:
+  ranger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 100
+      - env:
+          CHAPITRE: ${{ inputs.chapitre }}
+          AVANT: ${{ github.event.before }}
+        run: python3 systeme/outils/ranger_depot.py
+      - run: |
+          git add -A sources
+          if git diff --cached --quiet; then echo "Rien à ranger"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sources rangées automatiquement"
+          # Une autre automatisation peut pousser en même temps : on réessaie.
+          for essai in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            if [ $essai = 5 ]; then echo "Envoi impossible après 5 essais"; exit 1; fi
+            sleep $((essai * 10))
+          done

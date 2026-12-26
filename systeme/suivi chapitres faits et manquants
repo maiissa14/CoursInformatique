@@ -1,0 +1,45 @@
+Chapitres d'informatique (tronc commun, Python et SQL)
+
+PROGRAMMATION PYTHON
+
+* [ ]	1. Types de base, variables et expressions
+* [ ]	2. Instructions conditionnelles et boucles
+* [ ]	3. Fonctions (portée, appel, effets de bord)
+* [ ]	4. Chaînes, tuples et listes
+* [ ]	5. Utilisation des dictionnaires
+* [ ]	6. Modules et fichiers texte
+* [ ]	7. Spécification, assertions et jeux de tests
+* [ ]	8. Représentation des nombres
+
+ALGORITHMIQUE
+
+* [ ]	9. Terminaison et correction (variants, invariants)
+* [ ]	10. Complexité
+* [ ]	11. Recherche séquentielle et boucles imbriquées
+* [ ]	12. Récursivité
+* [ ]	13. Algorithmes dichotomiques
+* [ ]	14. Algorithmes gloutons
+* [ ]	15. Matrices de pixels et images
+* [ ]	16. Tris
+* [ ]	17. Piles et files
+* [ ]	18. Dictionnaires et hachage
+* [ ]	19. Programmation dynamique
+
+GRAPHES
+
+* [ ]	20. Vocabulaire et représentations des graphes
+* [ ]	21. Parcours de graphes
+* [ ]	22. Plus courts chemins (Dijkstra, A*)
+
+BASES DE DONNÉES
+
+* [ ]	23. Tables, clés et associations
+* [ ]	24. Requêtes SQL sur une table
+* [ ]	25. Jointures et agrégation
+
+INTELLIGENCE ARTIFICIELLE ET JEUX
+
+* [ ]	26. k plus proches voisins
+* [ ]	27. k-moyennes
+* [ ]	28. Jeux d'accessibilité et stratégies gagnantes
+* [ ]	29. Heuristique et algorithme min-max

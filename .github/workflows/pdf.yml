@@ -1,0 +1,64 @@
+name: Fabriquer les PDF des cours
+
+on:
+  push:
+    branches: [main]
+    paths: ['cours/**/travail/pret.txt', 'systeme/outils/fabriquer_pdf.py', '.github/workflows/pdf.yml']
+  workflow_dispatch:
+    inputs:
+      chapitre:
+        description: "Nom du dossier du cours à publier (ou « tous ») ; vide = essai sans publier"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: pdf
+  cancel-in-progress: false
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+          # la dernière version de la branche, même si ce lancement a attendu son tour
+          ref: ${{ github.ref_name }}
+      - run: docker pull -q texlive/texlive:latest
+      - run: pip install -q numpy matplotlib
+      - name: Compiler
+        id: compiler
+        env:
+          CHAPITRE: ${{ inputs.chapitre }}
+          AVANT: ${{ github.event.before }}
+        run: python3 systeme/outils/fabriquer_pdf.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf
+          path: _pdf
+          if-no-files-found: ignore
+      - name: Enregistrer le bilan, ranger dans la bibliothèque et republier
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add bibliotheque cours
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          publie=oui; git diff --cached --quiet -- bibliotheque && publie=non
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ $publie = oui ]; then git commit -m "Bibliothèque : PDF mis à jour automatiquement"
+          else git commit -m "Bilan du contrôle : PDF non publié"; fi
+          # Une autre automatisation peut pousser en même temps : on réessaie.
+          for essai in 1 2 3 4 5; do
+            # en cas de conflit (PDF binaire), la fabrication la plus récente l'emporte
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            if [ $essai = 5 ]; then echo "Envoi impossible après 5 essais"; exit 1; fi
+            sleep $((essai * 10))
+          done
+          if [ $publie = oui ]; then gh workflow run pages.yml --ref main; fi
