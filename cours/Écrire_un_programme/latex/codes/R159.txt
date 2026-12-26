@@ -1,0 +1,1 @@
+VariableAleatoire.__init__(self, np.array([[0, 1], [1-p, p]]))

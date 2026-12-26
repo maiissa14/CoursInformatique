@@ -1,0 +1,339 @@
+\section{Expressions, instructions et structures de contrôle}
+
+Un programme Python se construit avec des expressions et des instructions, organisées par des structures de contrôle qui opèrent notamment sur des séquences.
+
+\subsection{Expressions et types de base}
+
+\subsubsection{Expression}
+
+% [R1]
+\begin{encadre}{Remarque}
+Un programme est composé d'instructions et de commentaires.
+\end{encadre}
+
+% [R2]
+\begin{defn}{Expression}{R2}
+On appelle \textbf{expression} une formule qui renvoie un résultat. Une expression est utilisée pour calculer une valeur ou pour appeler une procédure (une fonction qui renvoie la valeur \py{None}).
+
+Une expression est composée de noms (ou identifiants), de nombres, de chaînes de caractères, d'éléments séparés par des signes de ponctuation, entourés de parenthèses, de crochets, d'accolades, et d'opérateurs. Une expression a une valeur.
+\end{defn}
+
+% [R3]
+\begin{syntaxe}{Opérations et fonctions dans une expression}{R3}
+Les opérations usuelles (plus, moins, fois, divisé, puissance, notées \py{+}, \py{-}, \py{*}, \py{/} et \py{**}) ainsi que des fonctions (par exemple \py{abs}) peuvent être utilisées dans les expressions.
+\end{syntaxe}
+% [R4]
+\renvoiexemple{R4}{Deux expressions évaluées}
+
+\subsubsection{Division euclidienne}
+
+% [R5]
+\begin{thm}{Division euclidienne généralisée}{R5}
+Soit $b$ un réel tel que $b > 0$. Alors, pour tout réel $a$, il existe deux nombres $q \in \Z$ et $r \in [0, b[$ tels que $a = bq + r$.
+\end{thm}
+
+% [R6]
+\begin{syntaxe}{Quotient et reste}{R6}
+En Python, le quotient $q$ est calculé avec l'opération \py{//} et le reste $r$ avec \py{\%}.
+\end{syntaxe}
+
+\subsubsection{Types de base, comparaisons et booléens}
+
+% [R7]
+\begin{defn}{Types de base}{R7}
+Les \textbf{types de base} manipulés en Python sont :
+\begin{itemize}
+\item \py{int} : les entiers relatifs ;
+\item \py{float} : les nombres à virgule, aussi appelés nombres flottants ;
+\item \py{complex} : les complexes, représentés par une paire de \py{float} ;
+\item \py{bool} : les booléens \py{True} et \py{False} ;
+\item \py{NoneType} : le type de \py{None}.
+\end{itemize}
+\end{defn}
+
+% [R8]
+\begin{encadre}{Mise en garde}
+Le calcul est exact sauf pour les types \py{float} et \py{complex}. Pour ces deux types, les calculs peuvent mener à des erreurs d'arrondi.
+\end{encadre}
+
+% [R9]
+\begin{syntaxe}{Comparaisons et opérations booléennes}{R9}
+Les opérations de comparaison \py{==}, \py{!=}, \py{<}, \py{<=}, \py{>}, \py{>=} renvoient un booléen. Les opérations usuelles sur les booléens (\py{and}, \py{or} et \py{not}) sont disponibles en Python.
+\end{syntaxe}
+
+% [R10]
+\begin{encadre}{Remarque}
+\py{2 < 7 < 5} est une abréviation de \py{2 < 7 and 7 < 5}.
+\end{encadre}
+
+% [R11]
+\begin{propriete}{La valeur None}{R11}
+La valeur \py{None} est renvoyée par les fonctions n'ayant aucun résultat. Par défaut, elle n'est pas affichée dans la console. Par exemple, l'expression \py{print(2)} affiche \py{2} puis renvoie \py{None}.
+\end{propriete}
+
+\subsection{Instructions}
+
+\subsubsection{Instruction simple, instruction composée}
+
+% [R12]
+\begin{defn}{Instruction}{R12}
+On appelle \textbf{instruction} un ordre donné à l'ordinateur : c'est un morceau de code minimal qui produit un effet. Une instruction est exécutée par une machine.
+\end{defn}
+
+% [R13]
+\begin{defn}{Instruction simple}{R13}
+On dit qu'une instruction est \textbf{simple} lorsqu'elle peut s'écrire sur une seule ligne. On peut écrire plusieurs instructions simples sur une même ligne, séparées par des points-virgules.
+\end{defn}
+
+% [R14]
+\begin{syntaxe}{Quelques instructions simples}{R14}
+Outre l'expression et l'affectation, quelques instructions simples sont :
+\begin{itemize}
+\item affirmer avec \py{assert}, qui est suivi d'une expression (les assertions sont précisées plus loin dans ce chapitre) ;
+\item renvoyer avec \py{return}, qui est suivi d'une expression et s'emploie uniquement dans une fonction (une expression peut être un $n$-uplet écrit sans parenthèses) ;
+\item arrêter avec \py{break}, mot isolé qui permet d'arrêter une boucle ;
+\item importer avec \py{import}, suivi d'un nom de module (ou de fonction, de constante, appartenant à un module qui est précisé).
+\end{itemize}
+\end{syntaxe}
+
+% [R15]
+\begin{defn}{Instruction composée}{R15}
+On appelle \textbf{instruction composée} une instruction sur une ligne terminée par deux-points, suivie d'une ou plusieurs instructions indentées. On dispose par exemple de :
+\begin{itemize}
+\item \py{if} (qui peut être suivi de \py{elif}, de \py{else}) pour exécuter des instructions selon une condition ;
+\item \py{for} et \py{while} pour exécuter des instructions de manière répétée ;
+\item \py{def} pour définir une fonction.
+\end{itemize}
+\end{defn}
+
+\subsubsection{Affectation}
+
+% [R16]
+\begin{defn}{Affectation}{R16}
+L'\textbf{affectation} (ou assignation) est une instruction qui associe une valeur à une variable. Elle est utilisée pour lier un nom à une valeur ou pour modifier un élément d'un objet mutable comme une liste. Les variables affectées peuvent ensuite être utilisées dans des expressions.
+
+L'instruction d'affectation est représentée par le signe \py{=}. La syntaxe est :
+\begin{itemize}
+\item \py{nom = expression} ;
+\item \py{nom[i] = expression}.
+\end{itemize}
+On peut aussi écrire \py{n1, n2, ..., nk = seq} si \py{seq} est une séquence à $k$ éléments.
+\end{defn}
+% [R17]
+\renvoiexemple{R17}{Affectation puis utilisation}
+
+% [R18]
+\begin{encadre}{Mise en garde}
+Ce qui est à gauche et ce qui est à droite du \py{=} n'ont pas le même rôle. De plus, \py{=} et \py{==} ne doivent pas être confondus.
+\end{encadre}
+
+\subsubsection{Expression ou instruction : conséquences des choix de Python}
+
+% [R19]
+\begin{encadre}{Remarque}
+En Python, une expression et une affectation sont deux instructions particulières.
+\end{encadre}
+
+% [R20]
+\begin{propriete}{Valeur d'une instruction}{R20}
+Excepté les expressions, une instruction n'a pas de valeur.
+\end{propriete}
+
+Certaines instructions nécessitent une expression : le signe \py{=} et les mots \py{assert}, \py{if}, \py{elif}, \py{while} sont suivis d'une expression, donc d'une valeur. Ces choix de conception du langage Python ont des conséquences à connaître.
+
+En premier lieu, ces choix permettent d'éviter quelques erreurs de programmation qui pourraient passer inaperçues en première lecture.
+% [R21]
+\renvoiexemple{R21}{Erreurs de syntaxe dues à une affectation}
+
+% [R22]
+\begin{encadre}{Remarque}
+Si par contre une instruction comme \py{x = 1} avait une valeur, et si on écrivait \py{while x = 1} par erreur à la place de \py{while x == 1}, on pourrait obtenir une boucle infinie (dans ce cas, on finirait par s'en rendre compte). Mais si on écrivait \py{if (x = 1)} au lieu de \py{if (x == 1)}, l'exécution du programme pourrait se poursuivre « normalement ». Et un bug peut-être difficile à déceler surviendrait plus tard.
+\end{encadre}
+
+En deuxième lieu, ces choix donnent de la liberté dans l'écriture et permettent des raccourcis.
+
+% [R23]
+\begin{propriete}{Valeur booléenne d'une expression}{R23}
+Les mots \py{if}, \py{elif}, \py{while}, \py{assert} doivent être suivis d'une expression. Cette expression n'a pas forcément une valeur booléenne, mais quelle que soit sa valeur, celle-ci est interprétée comme une valeur booléenne :
+\begin{itemize}
+\item tout nombre nul et tout conteneur vide est interprété comme la valeur \py{False} ; c'est donc le cas pour \py{0}, \py{0.0}, \py{""}, \py{[]}, \py{()}, \py{\{\}}, et aussi pour \py{None} ;
+\item toute autre valeur est interprétée comme la valeur \py{True}.
+\end{itemize}
+\end{propriete}
+% [R24]
+\renvoiexemple{R24}{Une assertion artificielle}
+
+% [R25]
+\begin{encadre}{Remarque}
+Cela permet d'écrire par exemple \py{if x \% 2} plutôt que \py{if x \% 2 == 1} pour tester si un nombre \py{x} est impair, ou \py{while x} plutôt que \py{while x != 0} pour poursuivre une boucle tant que \py{x} n'est pas nul. Mais attention, cela peut conduire à d'autres types de difficultés et donc de bugs potentiels.
+\end{encadre}
+
+\subsection{Structures de contrôle}
+
+\subsubsection{Branchement conditionnel}
+
+% [R26]
+\begin{syntaxe}{Branchement conditionnel}{R26}
+Le branchement conditionnel s'écrit avec \py{if}, suivi d'une condition. Le corps du \py{if} est indenté ; il n'est exécuté que si la condition du \py{if} est évaluée à \py{True}.
+
+Il est possible d'ajouter un \py{else}. Le corps du \py{else} n'est exécuté que si la condition du \py{if} est évaluée à \py{False}.
+
+Le corps du \py{if} ou du \py{else} peut contenir plusieurs lignes.
+\end{syntaxe}
+% [R27]
+\renvoiexemple{R27}{Un if sans else}
+% [R28]
+\renvoiexemple{R28}{Un if avec else}
+
+\subsubsection{Boucle while}
+
+% [R29]
+\begin{defn}{Boucle}{R29}
+On appelle \textbf{boucle} une structure qui permet de répéter une suite d'instructions. Il en existe deux types : les boucles \py{while} et les boucles \py{for}.
+\end{defn}
+
+% [R30]
+\begin{syntaxe}{Boucle while}{R30}
+La boucle \py{while} répète une suite d'instructions tant qu'une condition est vraie.
+\end{syntaxe}
+% [R31]
+\renvoiexemple{R31}{Divisions successives par 10}
+
+\subsubsection{Boucle for}
+
+% [R32]
+\begin{syntaxe}{Boucle for}{R32}
+La boucle \py{for} permet de répéter une suite d'instructions un nombre prédéterminé de fois.
+\end{syntaxe}
+% [R33]
+\renvoiexemple{R33}{Parcours de range(5)}
+
+\subsection{Séquences}
+
+\subsubsection{Opérations communes}
+
+% [R34]
+\begin{defn}{Séquence}{R34}
+On appelle \textbf{séquence} une suite finie de valeurs. Il existe plusieurs types de séquences en Python, dont voici quelques exemples :
+\begin{itemize}
+\item les chaînes de caractères : \py{"azerty"} ou \py{'azerty'} ou \py{'''azerty'''} ou \py{"""azerty"""} ;
+\item les tuples : \py{(1, 7, 58)} ;
+\item les listes : \py{[1, 7, 58]}.
+\end{itemize}
+Une chaîne de caractères ne contient que des caractères. Un tuple ou une liste peut contenir des données de n'importe quel type (voire des données de types différents).
+\end{defn}
+
+% [R35]
+\begin{syntaxe}{Opérations communes aux séquences}{R35}
+Soient \py{s} et \py{t} deux séquences du même type, et $k$, $i$, $j$, $n$ des entiers. Le premier élément porte le numéro $0$. Les opérations suivantes sont communes à toutes les séquences :
+\begin{itemize}
+\item lecture de l'élément numéro $k$ : \py{s[k]} ;
+\item extraction de la sous-séquence de l'élément numéro $i$ inclus à l'élément numéro $j$ exclu : \py{s[i:j]} ;
+\item concaténation de deux séquences : \py{s + t} ;
+\item concaténation de $n$ copies d'une même séquence : \py{s * n} ou \py{n * s}.
+\end{itemize}
+\end{syntaxe}
+
+% [R36]
+\begin{encadre}{Remarque}
+Lors de la lecture d'un élément d'une séquence, il est possible d'utiliser des numéros négatifs : \py{-1} pour le dernier élément, \py{-2} pour l'avant-dernier, etc.
+\end{encadre}
+
+% [R37]
+\begin{syntaxe}{Extraction avec un pas}{R37}
+Soit \py{s} une séquence. Lors de l'extraction d'une sous-séquence, il est possible d'ajouter un pas $k$ : \py{s[i:j:k]}. Omettre $i$ signifie commencer la sous-séquence au début ; omettre $j$ signifie finir la sous-séquence à la fin.
+\end{syntaxe}
+
+\subsubsection{Listes}
+
+% [R38]
+\begin{syntaxe}{Opérations propres aux listes}{R38}
+Au contraire des chaînes de caractères et des tuples, les listes sont modifiables et disposent d'opérations supplémentaires. Soit \py{s} une liste :
+\begin{itemize}
+\item modification de l'élément numéro $k$ de la liste : \py{s[k] = x} ;
+\item ajout d'un élément \py{x} en fin de liste : \py{s.append(x)} ;
+\item suppression d'un élément ou de toute une sous-séquence : \py{del s[k]} ou \py{del s[i:j:k]} ;
+\item suppression du dernier élément (ou de l'élément numéro $k$) en renvoyant sa valeur : \py{s.pop()} ou \py{s.pop(k)}.
+\end{itemize}
+\end{syntaxe}
+
+% [R39]
+\begin{encadre}{Remarque}
+Soit \py{s} une liste. Les opérations \py{s[i:j:k] = t} et \py{s.extend(t)} peuvent être utiles à connaître.
+\end{encadre}
+
+% [R40]
+\begin{encadre}{Mise en garde}
+Soit \py{s} une liste. L'expression \py{s + t} ne modifie pas \py{s} mais crée une nouvelle liste. L'instruction \py{s += t} modifie \py{s} et lui ajoute \py{t} à la fin.
+\end{encadre}
+
+\subsection{Écrire une boucle}
+
+\subsubsection{Parcourir une liste}
+
+% [R41]
+\renvoimethode{R41}{Parcourir une liste}
+
+% [R42]
+\begin{encadre}{Mise en garde}
+Lorsqu'on souhaite utiliser simultanément deux éléments successifs d'une liste, le parcours par indices est préférable. On doit faire attention à ne pas accéder à des éléments de la liste qui n'existeraient pas, en s'arrêtant avant le dernier indice le cas échéant.
+\end{encadre}
+% [R43]
+\renvoiexemple{R43}{Somme des termes d'une liste}
+% [R44]
+\renvoiexemple{R44}{Espérance d'une variable aléatoire}
+% [R45]
+\renvoiexemple{R45}{Tester si une liste est triée}
+
+\subsubsection{Créer une liste}
+
+% [R46]
+\renvoimethode{R46}{Créer une liste de terme général connu}
+% [R47]
+\renvoiexemple{R47}{Liste des carrés}
+
+\subsubsection{Choisir entre while et for}
+
+% [R48]
+\renvoimethode{R48}{Choisir entre while et for}
+
+% [R49]
+\begin{encadre}{Remarque}
+Avec \py{return}, il est possible d'interrompre une fonction au milieu d'un \py{for}. Le \py{for} est donc aussi adapté au cas où on connaît un majorant du nombre d'itérations.
+\end{encadre}
+% [R50]
+\renvoiexemple{R50}{Diviseurs d'un entier}
+% [R51]
+\renvoiexemple{R51}{Suite récurrente dépassant un seuil}
+% [R52]
+\renvoiexemple{R52}{Présence d'un élément dans une liste}
+
+\subsubsection{Calculer une somme}
+
+% [R53]
+\renvoimethode{R53}{Calculer une somme}
+
+% [R54]
+\begin{algo}{Moyenne des inverses des carrés}{R54}
+\entree{un entier $n$.}
+\sortie{la valeur de $\displaystyle\frac{1}{n}\sum_{i=1}^{n}\frac{1}{i^2}$.}
+\precondition{$n$ est un entier tel que $n \geqslant 1$. \etapeajoutee}
+\idee{La variable \py{s}, initialisée à zéro, joue le rôle d'accumulateur ; après la boucle, on la divise par \py{n}.}
+\code{R54.py}
+\end{algo}
+\renvoiexemple{R54}{Moyenne des inverses des carrés}
+
+\subsubsection{Écrire une boucle while}
+
+% [R55]
+\renvoimethode{R55}{Écrire une boucle while}
+
+% [R56]
+\begin{algo}{Plus petit indice de somme partielle atteignant N}{R56}
+\entree{une liste $L = [p_0, \ldots, p_{n-1}]$ d'entiers naturels non nuls et un entier naturel $N$.}
+\sortie{le plus petit indice $k$ tel que $\displaystyle N \leqslant \sum_{i=0}^{k} p_i$ ; par convention, $-1$ si $\displaystyle N > \sum_{i=0}^{n-1} p_i$.}
+\precondition{La liste $L$ est non vide. \etapeajoutee}
+\idee{On cumule les termes de la liste dans \py{S} tant que \py{S} est strictement inférieur à \py{N} et qu'il reste des termes.}
+\code{R56.py}
+\end{algo}
+\renvoiexemple{R56}{Plus petit indice de somme partielle}

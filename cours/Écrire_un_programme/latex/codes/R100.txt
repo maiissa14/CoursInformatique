@@ -1,0 +1,3 @@
+def nom_de_la_fonction(arguments):
+    """ informations sur la fonction, non obligatoires mais recommandées"""
+    corps de la fonction

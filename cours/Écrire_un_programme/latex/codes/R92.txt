@@ -1,0 +1,1 @@
+monfichier = open("exemple.txt", option)

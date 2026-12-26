@@ -1,0 +1,4 @@
+>>> for L in open("Haïku.txt", "r", encoding='utf-8'): print(L)
+Un vieil étang et
+Une grenouille qui plonge,
+Le bruit de l'eau.

@@ -1,0 +1,236 @@
+\section{Programmation orientée objet}
+Cette partie présente une autre façon d'organiser un programme : on fabrique de nouveaux types de données, appelés classes, qui peuvent dériver les unes des autres.
+
+\subsection{Une nouvelle façon de programmer}
+\subsubsection{Programmation procédurale, programmation orientée objet}
+
+% [R130]
+\begin{defn}{Programmation procédurale}{R130}
+En \textbf{programmation procédurale}, chaque programme est décomposé en fonctions réalisant des tâches simples.
+\end{defn}
+C'est une programmation efficace tant qu'une seule personne travaille sur le programme et que celui-ci n'est pas trop gros. Mais lorsque plusieurs programmeurs travaillent simultanément sur un projet, il est nécessaire de programmer autrement afin qu'il n'y ait pas de conflit entre les fonctions construites par chaque personne. Chaque programmeur conçoit une partie du programme, un module, avec des « fonctions » documentées, et un programmeur s'occupe d'assembler les modules en connaissant les spécifications des « fonctions » de chaque module, mais sans en connaître le code.
+
+% [R131]
+\begin{defn}{Programmation orientée objet, classe}{R131}
+En \textbf{programmation orientée objet}, on fabrique de nouveaux types de données correspondant aux besoins du programme. Lorsqu'on fabrique un type de données, on réfléchit aux caractéristiques des objets qui seront de ce type et aux actions possibles à partir de ces objets. Ces caractéristiques et ces actions sont regroupées dans un code spécifique associé au type de données, appelé \textbf{classe}.
+\end{defn}
+
+% [R132]
+\begin{encadre}{Remarque}
+Pour le type de données \py{list}, une action possible sur les objets de type liste est le tri de celle-ci, qui s'exécute avec l'instruction \py{liste.sort()} : on parle alors de \textbf{méthode}.
+
+Dans la syntaxe \py{nom.mot()}, c'est une méthode que l'on applique lorsque \py{nom} désigne un objet, et une fonction du module que l'on appelle lorsque \py{nom} désigne un module (voir~\ref{e:R79}).
+
+La syntaxe d'appel des méthodes diffère de celle des fonctions : pour appeler la fonction qui renvoie le maximum d'une liste, on écrit \py{max(liste)} et non pas \py{liste.max()}. Les deux notions de fonction et de méthode sont donc distinctes et peuvent cohabiter. Mais pour modifier un objet d'une classe, il est recommandé de lui appliquer une méthode.
+\end{encadre}
+
+\subsubsection{Vocabulaire}
+
+% [R133]
+\begin{defn}{Classe}{R133}
+Le type de données avec ses caractéristiques et ses actions possibles s'appelle la \textbf{classe}.
+\end{defn}
+
+% [R134]
+\begin{defn}{Instance}{R134}
+Un objet du type de la classe s'appelle une \textbf{instance} de la classe.
+\end{defn}
+
+% [R135]
+\begin{defn}{Instanciation}{R135}
+Lorsqu'on définit un objet de la classe, on parle d'\textbf{instanciation}.
+\end{defn}
+
+% [R136]
+\begin{defn}{Attributs}{R136}
+Les caractéristiques (ou variables) de la classe s'appellent les \textbf{attributs}. Il peut y avoir des attributs de la classe et des attributs de l'objet.
+
+Les \textbf{attributs de la classe} sont définis au niveau de la classe et concernent tous les objets de la classe. Les \textbf{attributs d'objet} sont définis au niveau de l'objet et sont propres à l'instance.
+\end{defn}
+Nous travaillons principalement avec des attributs d'objet.
+
+% [R137]
+\begin{defn}{Méthodes}{R137}
+Les actions possibles à partir des objets s'appellent les \textbf{méthodes}.
+\end{defn}
+
+% [R138]
+\begin{defn}{Encapsulation}{R138}
+On dit que les attributs et les méthodes sont \textbf{encapsulés} dans la classe.
+\end{defn}
+Dans la plupart des langages orientés objet, cela signifie que les attributs et les méthodes ne sont pas accessibles en dehors de la classe. Python offre plus de souplesse : un attribut peut éventuellement être modifié à l'extérieur de la classe, mais cela n'est pas recommandé.
+
+\subsubsection{Conventions}
+
+% [R139]
+\begin{encadre}{Vocabulaire}
+Un nom de classe s'écrit toujours avec des majuscules, par exemple \py{VariableAleatoire}. On nomme le reste en minuscules avec des \emph{underscores} : \py{nom\_d\_attribut}, \py{nom\_de\_methode}.
+\end{encadre}
+
+\subsection{Création d'une classe}
+Nous créons pas à pas une classe simple, la classe \py{VariableAleatoire}.
+
+\subsubsection{Déclaration}
+
+% [R140]
+\begin{syntaxe}{Déclarer une classe}{R140}
+La première étape est la déclaration de la classe :
+\code{R140.py}
+\end{syntaxe}
+
+% [R141]
+\begin{encadre}{Remarque}
+Il est toujours important de décrire brièvement, sous la ligne de déclaration, le type d'objet créé. Cela permet à un utilisateur extérieur d'avoir des informations en appelant l'aide par \py{help(VariableAleatoire)}.
+\end{encadre}
+
+% [R142]
+Avant d'écrire la classe, on réfléchit aux attributs de ses objets.
+\renvoiexemple{R142}{les attributs d'une variable aléatoire finie}
+
+\subsubsection{Méthode constructeur}
+
+% [R143]
+\begin{syntaxe}{Méthode constructeur}{R143}
+Une \textbf{méthode constructeur} commence toujours par la ligne suivante :
+\code{R143.txt}
+Les \py{...} sont des paramètres qui permettent notamment de définir les attributs. Très important : comme toutes les méthodes, elle est indentée par rapport à la ligne d'en-tête déclarant la classe.
+\end{syntaxe}
+
+% [R144]
+Pour une variable aléatoire, la donnée du tableau de sa loi permet de définir les attributs choisis : le seul paramètre qui nous intéresse est ce tableau \py{T}.
+
+\begin{algo}{Classe VariableAleatoire et son constructeur}{R144}
+\entree{un tableau numpy \py{T} à deux lignes : les valeurs d'une variable aléatoire finie, puis leurs probabilités.}
+\sortie{une instance de la classe \py{VariableAleatoire}.}
+\precondition{\py{numpy} est importé avec l'alias \py{np}.}
+\code{R144.py}
+\end{algo}
+
+% [R145]
+\begin{encadre}{Remarque}
+Noter la présence de \py{self} en premier argument de la méthode : il s'agit de l'objet lui-même. On pourrait l'appeler par n'importe quel autre nom, mais une convention très forte consiste à le nommer \py{self}. Ici, \py{loi}, \py{n}, \py{valeurs} et \py{proba} sont des attributs de l'objet définis à partir du paramètre \py{T}.
+\end{encadre}
+
+% [R146]
+On peut alors instancier un objet de la classe.
+\renvoiexemple{R146}{instanciation de la variable aléatoire X}
+
+% [R147]
+\begin{syntaxe}{Paramètre par défaut du constructeur}{R147}
+On peut choisir de travailler par défaut sur une variable aléatoire suivant une loi de Bernoulli de paramètre $1/2$. On remplace alors la première ligne du code du constructeur par la suivante :
+\code{R147.txt}
+On aura pris soin d'importer auparavant \py{numpy} avec l'alias \py{np}. L'appel \py{X = VariableAleatoire()} définit alors la variable aléatoire uniforme sur $\{0, 1\}$.
+\end{syntaxe}
+
+\subsubsection{Méthode de représentation}
+On aimerait que \py{print(X)} affiche la loi de $X$ sous forme de tableau. On définit pour cela une méthode d'affichage, écrite dans la classe \py{VariableAleatoire} après son constructeur.
+
+% [R148]
+\begin{algo}{Méthode de représentation \py{\_\_str\_\_}}{R148}
+\entree{l'objet \py{self}.}
+\sortie{une chaîne de caractères qui décrit la loi.}
+\idee{On a défini l'attribut \py{loi} : c'est lui qu'on affiche, et pour cela on le convertit en chaîne de caractères.}
+\code{R148.py}
+\end{algo}
+
+% [R149]
+\renvoiexemple{R149}{définir X et l'afficher}
+
+% [R150]
+Il y a une autre possibilité pour la méthode d'affichage : écrire une méthode \py{\_\_repr\_\_}. On peut alors afficher directement ce qu'on veut lorsqu'on appelle une instance de l'objet, sans utiliser \py{print()}.
+
+\begin{algo}{Méthode de représentation \py{\_\_repr\_\_}}{R150}
+\entree{l'objet \py{self}.}
+\sortie{une chaîne de caractères qui décrit la loi.}
+\code{R150.py}
+\end{algo}
+
+% [R151]
+\renvoiexemple{R151}{affichage dans la console avec chacune des deux méthodes}
+
+% [R152]
+\begin{encadre}{Mise en garde}
+Si on travaille dans l'éditeur, il faut impérativement utiliser \py{print}, avec \py{\_\_str\_\_} comme avec \py{\_\_repr\_\_}, pour déclencher un affichage dans la console.
+\end{encadre}
+
+\subsubsection{Autres méthodes}
+
+% [R153]
+\begin{syntaxe}{Définir une méthode ordinaire}{R153}
+On peut définir des méthodes propres à la classe comme on définirait des fonctions dans un programme procédural. Elles sont indentées dans la classe et commencent par la ligne suivante :
+\code{R153.txt}
+Il n'y a pas de tirets bas avant et après le nom d'une méthode ordinaire.
+\end{syntaxe}
+
+\subsection{Héritage et polymorphisme}
+\subsubsection{Classes filles}
+
+% [R154]
+\begin{defn}{Classe mère, classe fille, héritage}{R154}
+Lorsqu'une classe est définie, on peut définir des sous-classes. La classe initiale est appelée \textbf{classe mère} ; on dit que les sous-classes \textbf{dérivent} de la classe mère, et les sous-classes s'appellent aussi \textbf{classes filles}.
+
+Les attributs définis pour les éléments de la classe mère existent aussi pour les objets de chaque classe fille. De même, la classe fille \textbf{hérite} de toutes les méthodes de la classe mère.
+\end{defn}
+
+% [R155]
+\begin{encadre}{Remarque}
+Pour créer une classe fille, il suffit de remplacer \py{object} par le nom de la classe mère dans la déclaration. Dans la syntaxe~\ref{e:R140}, nous précisions que notre classe dérivait de la classe \py{object}, dont dérivent tous les objets Python.
+\end{encadre}
+
+\subsubsection{Surcharge}
+
+% [R156]
+\begin{defn}{Surcharge, polymorphisme}{R156}
+On peut modifier une méthode spécifiquement pour la sous-classe, tout en conservant le nom de la méthode de la classe mère.
+
+On parle de \textbf{polymorphisme} pour désigner la possibilité de redéfinir une méthode dans des classes héritant d'une classe de base ; on parle aussi de \textbf{spécialisation} ou encore de \textbf{surcharge} de la méthode.
+\end{defn}
+Il est alors possible d'appeler la méthode d'un objet sans se soucier de la génération de sa classe.
+
+% [R157]
+\begin{propriete}{Ordre de recherche d'une méthode}{R157}
+Lorsqu'on appelle \py{nom.methode()} pour \py{nom} dans une sous-classe, \py{methode} est d'abord recherchée au niveau de la sous-classe ; si elle n'y est pas trouvée, elle est recherchée au niveau de la classe.
+\end{propriete}
+
+% [R158]
+Créons une classe fille \py{Bernoulli} héritant de la classe mère \py{VariableAleatoire}.
+
+\begin{algo}{Classe fille Bernoulli}{R158}
+\entree{un paramètre \py{p}.}
+\sortie{une instance de la classe \py{Bernoulli}.}
+\precondition{la classe mère \py{VariableAleatoire} a la méthode \py{\_\_repr\_\_} et n'a pas la méthode \py{\_\_str\_\_} ; \py{numpy} est importé avec l'alias \py{np}.}
+\code{R158.py}
+\end{algo}
+
+% [R159]
+\begin{encadre}{Remarque}
+On a surchargé la méthode constructeur initiale. Grâce à la ligne
+\code{R159.txt}
+d'une part on a défini la loi de la variable aléatoire de Bernoulli, d'autre part on récupère ainsi les attributs de la classe \py{VariableAleatoire}. On a également surchargé la méthode \py{\_\_repr\_\_} pour avoir un affichage plus adapté.
+\end{encadre}
+
+% [R160]
+On teste ensuite la classe \py{Bernoulli}.
+\renvoiexemple{R160}{test de la classe Bernoulli}
+
+% [R161]
+\begin{encadre}{Mise en garde}
+Comme pour les méthodes, lorsqu'on appelle \py{nom.attribut} pour \py{nom} dans une sous-classe, \py{attribut} est d'abord recherché au niveau de la sous-classe ; s'il n'y est pas trouvé, il est recherché au niveau de la classe.
+
+En conséquence, il faut éviter d'introduire dans la classe fille un nouvel attribut portant le nom d'un attribut défini au niveau de la classe mère, pour éviter les confusions. Par exemple, pour une classe \py{Binomiale} fille de \py{VariableAleatoire}, il ne faut pas appeler \py{n} le premier paramètre de la loi, car \py{n} désigne le nombre de valeurs prises par la variable aléatoire dans la classe mère.
+\end{encadre}
+
+\subsubsection{Méthodes spéciales}
+
+% [R162]
+\begin{defn}{Méthodes spéciales, classe object}{R162}
+Les \textbf{méthodes spéciales} sont celles qui se présentent sous la forme \py{\_\_nom\_de\_la\_methode\_\_} : on les repère par la présence des tirets bas avant et après le nom. C'est le cas de \py{\_\_init\_\_}, \py{\_\_repr\_\_} et \py{\_\_str\_\_}.
+
+Elles sont définies dans la classe \py{object}, dont dérivent toutes les classes : la classe \py{object} est en quelque sorte l'ancêtre de toutes les classes. Si une méthode de ce type est appelée, Python cherche la définition du meilleur niveau de classe, c'est-à-dire la plus jeune dans laquelle cette méthode a été surchargée.
+\end{defn}
+
+% [R163]
+\begin{propriete}{La méthode \py{\_\_add\_\_} et l'opérateur \py{+}}{R163}
+La méthode spéciale \py{\_\_add\_\_} est appelée chaque fois qu'on exécute \py{+} entre deux objets. Il est équivalent d'écrire \py{11+12} ou \py{11.\_\_add\_\_(12)}, aussi bien entre entiers qu'entre listes.
+\end{propriete}
+Entre deux listes, le symbole \py{+} exécute la concaténation des deux listes, alors qu'entre deux entiers il exécute la somme des entiers.

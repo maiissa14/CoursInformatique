@@ -1,0 +1,5 @@
+X = Bernoulli(0.75)
+print(X)
+print(X.valeurs)
+print(X.proba)
+print(X.esperance())

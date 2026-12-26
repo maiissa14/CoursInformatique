@@ -1,0 +1,6 @@
+>>> import os
+>>> os.getcwd()
+'/Users/OrdiFixe'
+>>> os.chdir("Doc/Python")
+>>> os.getcwd()
+'/Users/OrdiFixe/Doc/Python'

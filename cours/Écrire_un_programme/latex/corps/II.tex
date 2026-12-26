@@ -1,0 +1,265 @@
+\section{Fonctions, modules et fichiers}
+
+Cette partie présente la définition des fonctions, l'importation des modules et la manipulation des fichiers.
+
+\subsection{Fonctions}
+
+\subsubsection{Définir une fonction}
+
+% [R57]
+\begin{syntaxe}{Définir une fonction avec \texorpdfstring{\py{def}}{def}}{R57}
+L'instruction \py{def} permet de définir une fonction. Une fonction doit avoir :
+\begin{itemize}
+  \item zéro, un ou plusieurs arguments ;
+  \item des instructions à exécuter ;
+  \item une valeur de retour : la valeur de l'expression après le \py{return}.
+\end{itemize}
+\end{syntaxe}
+
+% [R58]
+\begin{algo}{La fonction \texorpdfstring{\py{ma\_fonction}}{ma\_fonction}}{R58}
+  \entree{deux arguments \py{arg1} et \py{arg2}.}
+  \sortie{la valeur de \py{p \% s}, où \py{s} est la somme et \py{p} le produit de \py{arg1} et \py{arg2}.}
+  \code{R58.py}
+\end{algo}
+
+% [R59]
+\begin{propriete}{Effet de \texorpdfstring{\py{return}}{return}}{R59}
+L'instruction \py{return} arrête l'exécution de la fonction, même si elle est exécutée au milieu d'une boucle.
+\end{propriete}
+
+% [R60]
+\begin{propriete}{Absence de \texorpdfstring{\py{return}}{return}}{R60}
+L'absence de \py{return} sous-entend un \py{return None} à la fin de la fonction. L'instruction \py{return None} peut être abrégée en \py{return}.
+\end{propriete}
+
+% [R61]
+\begin{syntaxe}{Expression \texorpdfstring{\py{lambda}}{lambda}}{R61}
+L'expression \py{lambda x : x+2} renvoie la fonction qui à $x$ associe $x+2$.
+\end{syntaxe}
+
+\subsubsection{Variables locales, variables globales}
+
+% [R62]
+\begin{defn}{Variable locale}{R62}
+Chaque instruction de la forme \py{nom = ...} ou \py{for nom in ...}, présente dans le code d'une fonction, crée, lors de l'appel de la fonction, une \textbf{variable locale} nommée \py{nom}. Une telle variable n'est définie que pendant l'exécution de la fonction et peut tout à fait posséder le même nom qu'une variable qui existait avant l'appel, sans qu'il y ait de confusion entre ces deux variables.
+\end{defn}
+
+% [R63]
+\begin{propriete}{Un argument est une variable locale}{R63}
+On observe également ce comportement si \py{nom} est le nom d'un des arguments de la fonction. Ainsi, Python accepte le programme du calcul du nombre harmonique ci-dessous.
+\end{propriete}
+
+% [R64]
+\begin{algo}{Nombre harmonique}{R64}
+  \entree{un entier \py{n}.}
+  \sortie{le $n$-ième nombre harmonique $H_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k}$.}
+  \precondition{\py{n} est un entier naturel. \etapeajoutee}
+  \code{R64.py}
+\end{algo}
+
+% [R65]
+\renvoiexemple{R65}{appel de la fonction \py{H}}
+
+% [R66]
+\begin{defn}{Variable globale}{R66}
+Si un nom de variable apparaît ailleurs dans le code de la fonction, le compilateur reconnaît une \textbf{variable globale}, qui est donc une variable utilisée dans le corps d'une fonction mais non définie dans ce code.
+\end{defn}
+
+% [R67]
+\begin{encadre}{Remarque}
+Les différentes constantes utilisées dans la modélisation d'un problème sont en général des variables initialisées en début de programme, puis utilisées comme variables globales des différentes fonctions.
+\end{encadre}
+
+% [R68]
+\begin{syntaxe}{Modifier une variable globale : \texorpdfstring{\py{global}}{global}}{R68}
+On peut parfois souhaiter qu'une fonction modifie une variable globale \py{nom}. Comme une instruction \py{nom = ...} crée automatiquement une variable locale \py{nom}, il faut préciser dans la définition de la fonction que la variable \py{nom} est globale, ce qui se fait en ajoutant la ligne \py{global nom} au début du code de la fonction.
+\end{syntaxe}
+
+% [R69]
+\begin{syntaxe}{Sous-fonction : \texorpdfstring{\py{nonlocal}}{nonlocal}}{R69}
+La distinction entre variables locales et globales s'applique également aux variables d'une sous-fonction : une variable locale d'une fonction peut être déclarée comme variable « globale » d'une de ses sous-fonctions. On utilisera alors le mot clef \py{nonlocal} au lieu de \py{global}.
+\end{syntaxe}
+
+\subsubsection{Effet de bord}
+
+% [R70]
+\begin{defn}{Effet de bord}{R70}
+On dit qu'une fonction a un \textbf{effet de bord} lorsque son exécution modifie quelque chose en dehors de ce qui est défini dans le corps de la fonction, par exemple un de ses paramètres ou une variable globale définie dans le programme.
+
+Un effet de bord, en anglais \emph{side effect}, est un effet secondaire qui peut être désiré ou pas. Une fonction a un objectif principal, et la suite des instructions écrites pour atteindre cet objectif peut avoir des effets sur les objets manipulés. C'est en particulier le cas avec les fonctions qui manipulent des objets mutables comme les listes. C'est un effet durable qui apparaît avec une fonction autrement que par la valeur renvoyée.
+\end{defn}
+
+Des deux fonctions \py{ajoute} qui suivent, la première a un effet de bord, pas la seconde.
+
+% [R71]
+\begin{algo}{Ajouter un élément, avec effet de bord}{R71}
+  \entree{une liste \py{liste} et un élément \py{x}.}
+  \sortie{aucune valeur (\py{None}) ; la liste passée en paramètre est modifiée.}
+  \idee{La liste passée en paramètre est modifiée par la méthode \py{append}.}
+  \code{R71.py}
+\end{algo}
+
+% [R72]
+\begin{algo}{Ajouter un élément, sans effet de bord}{R72}
+  \entree{une liste \py{liste} et un élément \py{x}.}
+  \sortie{une nouvelle liste, formée de \py{liste} suivie de \py{x}.}
+  \idee{L'affectation crée une nouvelle liste (qui est une variable locale).}
+  \code{R72.py}
+\end{algo}
+
+% [R73]
+\begin{encadre}{Mise en garde}
+On peut utiliser l'une ou l'autre de ces fonctions, mais en connaissance de cause pour éviter un éventuel bug.
+\end{encadre}
+
+% [R74]
+\begin{encadre}{Remarque}
+Une fonction sans effet de bord peut être plus simple à tester.
+\end{encadre}
+
+On définit maintenant deux fonctions \py{multiplie} qui prennent en paramètres une liste et un nombre.
+
+% [R75]
+\begin{algo}{Multiplier une liste, en la modifiant}{R75}
+  \entree{une liste de nombres \py{liste} et un nombre \py{x}.}
+  \sortie{la liste \py{liste}, dont chaque élément a été multiplié par \py{x}.}
+  \code{R75.py}
+\end{algo}
+
+% [R76]
+\begin{algo}{Multiplier une liste, par compréhension}{R76}
+  \entree{une liste de nombres \py{liste} et un nombre \py{x}.}
+  \sortie{une liste formée des éléments de \py{liste} multipliés par \py{x}.}
+  \code{R76.py}
+\end{algo}
+
+% [R75,R76]
+On définit une liste de nombres \py{liste1} et on écrit \py{liste2 = multiplie(liste1, 3)}. On obtient le même résultat pour \py{liste2} avec les deux fonctions, mais \py{liste1} est modifiée avec la première fonction.
+
+% [R77]
+\begin{encadre}{Remarque}
+Un effet de bord peut être désiré, par exemple quand on utilise une liste ou un dictionnaire pour mémoriser des données.
+\end{encadre}
+
+\subsection{Modules}
+
+\subsubsection{Importer un module}
+
+% [R78]
+\begin{defn}{Module}{R78}
+Les \textbf{modules} (ou \textbf{bibliothèques}, ou encore librairies) regroupent des fonctions et des constantes utilisables dès lors que le module a été importé dans le code à exécuter, ainsi que des types de données particuliers.
+\end{defn}
+
+% [R79]
+\begin{syntaxe}{Importer un module}{R79}
+L'importation se fait avec l'instruction \py{import}, qui peut être utilisée de différentes façons :
+\code{R79.py}
+\end{syntaxe}
+
+% [R80]
+\begin{encadre}{Mise en garde}
+Certaines fonctions sont définies dans plusieurs modules. Pour maîtriser l'origine de l'utilisation d'une fonction, il est préférable de l'appeler en spécifiant sa bibliothèque. Par exemple, la fonction sinus est définie dans les modules \py{numpy} et \py{math}. On l'appellera donc de la manière suivante :
+\code{R80.py}
+\end{encadre}
+
+% [R81]
+\begin{encadre}{Remarque}
+Si on veut éviter ce genre de problèmes, on peut importer le module \py{numpy} en entier par exemple (\py{from numpy import *}) et uniquement les fonctions utiles de l'autre bibliothèque.
+\end{encadre}
+
+\subsubsection{Hasard}
+
+% [R82]
+\begin{encadre}{Remarque}
+Les bibliothèques \py{random} et \py{numpy.random} permettent de générer des nombres aléatoires selon diverses lois (uniforme, binomiale, etc.). Elles utilisent toutes les deux Mersenne Twister (un PRNG). Ces bibliothèques sont conçues pour le calcul et pas pour le chiffrement.
+\end{encadre}
+
+% [R83]
+\begin{syntaxe}{Fonctions communes de tirage au hasard}{R83}
+Certaines fonctions sont communes à ces bibliothèques, comme :
+\begin{itemize}
+  \item \py{random()}, qui tire un flottant au hasard dans $[0,1]$ ;
+  \item \py{choice(L)}, qui tire au hasard un élément de \py{L} ;
+  \item \py{shuffle(L)}, qui mélange \py{L}.
+\end{itemize}
+\end{syntaxe}
+
+% [R84]
+\begin{encadre}{Mise en garde}
+La fonction \py{randint(a, b)} tire un entier aléatoire (selon une loi uniforme) compris entre \py{a} inclus et \py{b} inclus pour la bibliothèque \py{random}. Mais elle tire un entier aléatoire compris entre \py{a} inclus et \py{b} exclu pour la bibliothèque \py{numpy.random}.
+\end{encadre}
+
+% [R85]
+La bibliothèque \py{numpy.random} permet de simuler toutes les lois usuelles (voir la documentation de \py{numpy}).
+
+\renvoiexemple{R85}{simulation de lois usuelles}
+
+% [R86]
+\begin{encadre}{Remarque}
+Les bibliothèques \py{secret} et \py{os} (fonctions \py{getrandom} et \py{urandom}) génèrent du hasard de meilleure qualité, utilisable par exemple pour de la cryptographie.
+\end{encadre}
+
+% [R87]
+\begin{encadre}{Remarque}
+Le mélange « épuise » rapidement les générateurs pseudo-aléatoires (mais pas les TRNG). Pour une discussion sur ce sujet, voir la section 3.4.2 (\emph{Random Sampling and Shuffling}) de [Knu13].
+\end{encadre}
+
+\subsection{Fichiers}
+
+\subsubsection{Chemin d'un fichier}
+
+% [R88]
+\begin{defn}{Chemin d'un fichier}{R88}
+Le chemin d'un fichier peut être défini à partir du répertoire courant (\textbf{chemin relatif}), ou à partir de la racine de l'ordinateur (\textbf{chemin absolu}).
+\end{defn}
+
+% [R89]
+\begin{syntaxe}{Répertoire courant : \texorpdfstring{\py{getcwd}}{getcwd} et \texorpdfstring{\py{chdir}}{chdir}}{R89}
+La fonction \py{getcwd} du module \py{os} renvoie le chemin absolu du répertoire courant. Il est également possible de modifier le répertoire courant, en utilisant la fonction \py{chdir} du module \py{os}.
+\end{syntaxe}
+
+% [R90]
+\renvoiexemple{R90}{changement de répertoire, premier système}
+
+% [R91]
+\renvoiexemple{R91}{changement de répertoire, second système}
+
+\subsubsection{Ouvrir, lire, écrire, fermer}
+
+% [R92]
+\begin{syntaxe}{Ouvrir un fichier : \texorpdfstring{\py{open}}{open}}{R92}
+Pour ouvrir un fichier, on utilise la fonction \py{open} en lui indiquant le chemin (relatif ou absolu) du fichier. On utilise ici les trois options \py{"w"}, \py{"r"} et \py{"a"}, selon que l'on veut écrire dans le fichier, lire le fichier ou ajouter du texte au fichier. L'instruction
+\code{R92.txt}
+crée un flux nommé \py{monfichier} qui va permettre, selon l'option choisie, d'écrire ou de lire dans le fichier \py{exemple.txt} du répertoire courant.
+\end{syntaxe}
+
+% [R93]
+\begin{syntaxe}{Écrire et lire dans un fichier}{R93}
+Soit \py{monfichier} le flux créé par \py{open}. L'écriture et la lecture se font en utilisant les instructions :
+\code{R93.py}
+\end{syntaxe}
+
+% [R94]
+\begin{syntaxe}{Fermer un fichier : \texorpdfstring{\py{close}}{close}}{R94}
+Une fois le travail à effectuer terminé, il ne faut pas oublier de fermer le fichier \py{monfichier}, à l'aide de la méthode \py{close} :
+\code{R94.txt}
+\end{syntaxe}
+
+% [R95]
+\begin{encadre}{Mise en garde}
+C'est à ce moment qu'un fichier ouvert en écriture est physiquement créé. Si un fichier portant le même nom est déjà présent à l'endroit choisi, ce dernier sera écrasé sans avertissement.
+\end{encadre}
+
+% [R96]
+\begin{encadre}{Remarque (hors programme)}
+L'encodage du fichier (ASCII, UTF8 ou encodage plus exotique) peut être précisé en argument optionnel de la fonction \py{open} pour que les caractères accentués (ou cyrilliques ou arabes) soient correctement traités.
+\end{encadre}
+
+% [R97]
+\renvoiexemple{R97}{création, ajout et lecture d'un fichier}
+
+% [R98]
+Il est également possible d'utiliser un fichier ouvert en lecture comme un itérateur, l'itération se faisant alors sur les lignes du fichier.
+
+\renvoiexemple{R98}{itérer sur les lignes d'un fichier}

@@ -1,0 +1,70 @@
+\partieannexe{III}{Spécifier, annoter, contrôler et tester}
+
+% [R102]
+\exemple{La docstring de divmod}{R102}
+Si nous souhaitons obtenir des informations sur la fonction nommée \py{divmod}, nous utilisons la fonction \py{help} dans l'interpréteur :
+\code{R102.txt}
+La fonction \py{help} affiche la docstring inscrite dans le code de la fonction \py{divmod}. Les opérateurs utilisés sont classiques, ils sont en général utilisés avec des nombres entiers mais peuvent l'être aussi avec des flottants. Ceci nous permet de savoir le type des variables passées en paramètres.
+
+Nous apprenons donc que la fonction renvoie un couple. Les deux éléments de ce couple sont \py{x//y} et \py{x\%y}. Si nous les notons \py{div} et \py{mod}, il est précisé que la propriété \py{div*y + mod == x} est invariante. Les deux valeurs renvoyées sont donc sans aucun doute le quotient et le reste de la division euclidienne des deux nombres \py{x} et \py{y}, lorsque $y > 0$ (voir~\ref{e:R5}). \etapeajoutee
+
+Cette fonction est aussi utilisable avec des flottants.
+
+% [R103]
+\exemple{divmod avec un flottant}{R103}
+On peut effectuer un test avec un nombre décimal :
+\code{R103.txt}
+Il ne faut pas être surpris de la valeur obtenue pour \py{mod}. Les calculs avec des flottants sont des calculs approchés.
+
+% [R104]
+\exemple{Une fonction du module math}{R104}
+\code{R104.txt}
+
+% [R108]
+\exemple{Appel et aide de la fonction permute}{R108}
+La fonction \py{permute} est enregistrée dans un fichier et, si elle a été chargée dans l'interpréteur Python, le texte de sa docstring s'affiche lorsqu'on écrit \py{help(permute)}.
+\code{R108.txt}
+Le message d'information écrit dans le corps de la fonction est bien affiché à l'appel de la fonction \py{help}. Ce message s'affiche aussi à l'intérieur d'une bulle dans l'éditeur ou l'interpréteur si nous écrivons un appel de la fonction \py{permute}. Cette bulle apparaît dès que nous ouvrons la parenthèse au moment de l'écriture \py{permute(}.
+
+% [R110]
+\exemple{Appels de la fonction calcul}{R110}
+\code{R110b.txt}
+Si ce résultat doit être utilisé ensuite dans le programme pour un autre calcul, il est capital que ce soit bien un nombre. Mais ici, si les deux paramètres sont de type \py{str}, la fonction s'exécute sans aucun souci et produit un résultat qui n'est pas du tout du type attendu.
+\code{R110c.txt}
+
+% [R116]
+\exemple{Commentaires dans une fonction utilisant un dictionnaire}{R116}
+\code{R116.txt}
+
+% [R122]
+\exemple{Appels de la fonction inverse}{R122}
+Utilisation de la fonction~\ref{e:R121} :
+\code{R122.txt}
+
+% [R123]
+\exemple{Recherche d'un maximum dans une liste}{R123}
+Avec la recherche d'un maximum dans une liste de nombres, la liste doit être non vide.
+\code{R123.py}
+
+% [R124]
+\exemple{Recherche dichotomique}{R124}
+Un autre exemple avec une recherche dichotomique pour résoudre une équation $f(x) = 0$ sur un intervalle $[a; b]$ :
+\code{R124.py}
+La précondition écrite dans l'assertion est $f(a) \times f(b) \leqslant 0$.
+
+% [R125]
+\exemple{Clé d'un dictionnaire}{R125}
+Un dernier exemple avec une fonction qui prend en paramètres un dictionnaire et une clé :
+\code{R125.py}
+On contrôle si la valeur passée en paramètre pour exécuter la fonction est bien une clé du dictionnaire. Si ce n'est pas le cas, le programme s'interrompt.
+
+% [R128]
+\exemple{Test de la lettre e : programme erroné}{R128}
+Il s'agit de tester si une chaîne de caractères contient la lettre \py{'e'} ou la lettre \py{'E'}. Un élève produit le code suivant :
+\code{R128.py}
+Une bonne première batterie de tests consiste à vérifier cette fonction avec quelques chaînes simples, par exemple \py{'info'}, \py{'ETE'}, \py{'the'}. La fonction renvoie \py{False} tout le temps. En plaçant un \py{print(i)} juste avant le test, on se rend compte qu'on itère sur des entiers et non sur des caractères. Ceci permet de corriger le premier problème.
+
+% [R129]
+\exemple{Test de la lettre e : programme corrigé}{R129}
+La même batterie de tests, sur la fonction corrigée, révèle que certaines chaînes ne sont pas correctement traitées. On peut alors conclure quant à la seconde erreur commise ici (le \py{else}) et rectifier son programme :
+\code{R129.py}

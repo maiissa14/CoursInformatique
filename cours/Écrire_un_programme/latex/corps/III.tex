@@ -1,0 +1,178 @@
+\section{Spécifier, annoter, contrôler et tester}
+Cette partie présente les moyens de décrire une fonction, d'annoter un programme, de contrôler les valeurs utilisées et de tester ce que l'on écrit.
+
+\subsection{Spécification}
+\subsubsection{Spécification et docstring}
+
+% [R99]
+\begin{defn}{Spécification, docstring}{R99}
+Une \textbf{spécification} permet d'informer les utilisateurs de la tâche effectuée par la fonction, de préciser les contraintes imposées pour les paramètres et ce qui peut être attendu des résultats. Elle peut aussi préciser les messages d'erreurs affichés en cas de mauvaise utilisation.
+
+Elle est résumée dans la \textbf{docstring}, inscrite au début du corps de la fonction entre des triples guillemets.
+\end{defn}
+
+% [R100]
+\begin{syntaxe}{Place de la docstring dans une fonction}{R100}
+\code{R100.txt}
+\end{syntaxe}
+
+% [R101]
+\begin{encadre}{Remarque}
+La spécification est destinée à l'utilisateur. Elle n'est pas utilisée par l'interpréteur Python.
+\end{encadre}
+
+% [R102]
+La fonction \py{help}, appelée dans l'interpréteur, permet d'obtenir des informations sur une fonction.
+\renvoiexemple{R102}{la docstring de divmod}
+
+% [R103]
+\renvoiexemple{R103}{divmod avec un flottant}
+
+% [R104]
+On peut aussi obtenir des informations sur une fonction d'un module.
+\renvoiexemple{R104}{la fonction math.hypot}
+
+% [R105]
+\begin{encadre}{Remarque}
+La spécification d'une fonction est écrite, comme l'est un commentaire dans un programme, à l'attention des utilisateurs qui ont besoin de savoir comment l'utiliser. L'objectif est de les éclairer, de les aider à saisir rapidement le rôle d'une ou plusieurs instructions. Un choix pertinent dans les noms de variables et de fonctions participe aussi à la compréhension d'un code.
+\end{encadre}
+
+\subsubsection{Spécifier ses fonctions}
+
+% [R106]
+Voici comment définir une fonction avec sa spécification et quelques annotations.
+
+\begin{algo}{Permuter le premier et le dernier élément}{R106}
+\entree{une liste \py{liste}.}
+\sortie{une nouvelle liste.}
+\precondition{\py{liste} est de type \py{list} et elle est non vide. \etapeajoutee}
+\idee{On fait une copie superficielle de la liste, puis on permute son premier et son dernier élément.}
+\code{R106.py}
+\end{algo}
+
+% [R107]
+\begin{defn}{Signature d'une fonction}{R107}
+Le texte entre les triples guillemets fournit une description de l'entrée, du traitement et du résultat. Ceci constitue, avec le nom de la fonction, sa \textbf{signature}.
+\end{defn}
+
+% [R108]
+\renvoiexemple{R108}{appel et aide de la fonction permute}
+
+% [R109]
+\begin{encadre}{Mise en garde}
+Avec la fonction \py{permute}, une erreur sur le paramètre provoque l'arrêt de l'exécution de la fonction. Cela se produit si la fonction est appelée avec un nombre ou une chaîne de caractères en paramètre.
+
+Mais une fonction peut s'exécuter sans problème même si les paramètres ne sont pas ceux attendus. Les problèmes peuvent survenir plus loin dans le programme et la correction de l'erreur est alors plus difficile.
+\end{encadre}
+
+% [R110]
+La fonction suivante est programmée pour effectuer un calcul avec deux nombres.
+
+\begin{algo}{Calcul sans spécification}{R110}
+\entree{deux paramètres \py{x} et \py{y}.}
+\sortie{la valeur de \py{2 * (x + y)}.}
+\code{R110.py}
+\end{algo}
+\renvoiexemple{R110}{appels avec des nombres puis avec des chaînes}
+
+% [R111]
+Il est donc important que les conditions restrictives sur les paramètres soient bien précisées dans la docstring pour que la fonction soit utilisée correctement.
+
+\begin{algo}{Calcul avec spécification du type}{R111}
+\entree{\py{x} et \py{y}, du type \py{int} ou \py{float}.}
+\sortie{la valeur de \py{2 * (x + y)}.}
+\code{R111.py}
+\end{algo}
+
+% [R112]
+\begin{encadre}{Remarque}
+Une spécification est une sorte de contrat entre l'auteur d'un code et l'utilisateur. L'auteur garantit un résultat sous réserve d'une utilisation correcte qui est précisée.
+\end{encadre}
+
+\subsection{Annotations}
+\subsubsection{Commentaires}
+
+% [R113]
+\begin{defn}{Annotation, commentaire}{R113}
+Un programme doit pouvoir être lu et relu facilement par l'auteur mais aussi par quelqu'un qui découvre le programme. Il est important pour cela d'\textbf{annoter} certaines lignes de code ou des blocs d'instructions afin de préciser leur rôle.
+
+On utilise pour cela un \textbf{commentaire}, qui est une ligne de texte précédée du signe \py{\#}. Comme c'est le cas pour une spécification, un commentaire n'est pas utilisé par l'interpréteur Python.
+\end{defn}
+
+% [R114]
+\begin{encadre}{Remarque}
+Les commentaires précédés par le signe \py{\#} n'ont aucune importance sur l'exécution de la fonction. Avec la spécification, ils ne sont pas lus par l'interpréteur Python.
+\end{encadre}
+
+% [R115]
+\begin{encadre}{Remarque}
+Un choix de structure ou de méthode, par exemple, peut aussi être précisé et expliqué à l'aide de commentaires : pourquoi choisir un dictionnaire plutôt qu'une liste, pourquoi une fonction récursive plutôt qu'itérative, etc.
+\end{encadre}
+
+% [R116]
+\renvoiexemple{R116}{commentaires dans une fonction utilisant un dictionnaire}
+
+\subsubsection{Organisation d'un programme}
+
+% [R117]
+On peut découper un programme en plusieurs parties en précisant l'utilité de chaque partie.
+\renvoimethode{R117}{découper un programme en parties annoncées}
+
+\subsection{Assertions}
+\subsubsection{Principe}
+
+% [R118]
+\begin{encadre}{Remarque}
+Une spécification permet d'éclairer sur les données en entrée, le type des valeurs autorisées, la plage de valeurs acceptées. On peut ajouter des instructions qui vont arrêter le programme en cas de mauvaise utilisation.
+\end{encadre}
+
+% [R119]
+\begin{defn}{Assertion}{R119}
+Une \textbf{assertion} est l'affirmation qu'une propriété est vraie. Elle est composée du mot \py{assert} suivi d'une expression dont la valeur est interprétée comme une valeur booléenne.
+
+Si l'expression a la valeur \py{True}, il ne se passe rien. Sinon le programme est interrompu et un message d'erreur \py{AssertionError} s'affiche.
+\end{defn}
+
+% [R120]
+\begin{encadre}{Remarque}
+De manière générale, on utilise \py{assert} pour contrôler une valeur.
+\end{encadre}
+
+\subsubsection{Contrôler les paramètres}
+
+% [R121]
+\begin{algo}{Inverse d'un nombre avec assertion}{R121}
+\entree{un nombre \py{x}.}
+\sortie{l'inverse de \py{x}.}
+\precondition{\py{x} est un nombre non nul de type \py{int} ou \py{float}.}
+\idee{Une assertion contrôle que \py{x} est non nul avant le calcul.}
+\code{R121.py}
+\end{algo}
+
+% [R122]
+\renvoiexemple{R122}{appels de la fonction inverse}
+
+% [R123]
+\renvoiexemple{R123}{contrôler qu'une liste est non vide}
+
+% [R124]
+\renvoiexemple{R124}{assertion pour une recherche dichotomique}
+
+% [R125]
+\renvoiexemple{R125}{contrôler qu'une clé est dans un dictionnaire}
+
+\subsection{Tests}
+\subsubsection{Tester et débugger}
+
+% [R126]
+Il est essentiel de tester ses fonctions au fur et à mesure.
+\renvoimethode{R126}{tester ses fonctions}
+
+% [R127]
+\renvoimethode{R127}{débugger une fonction}
+
+% [R128]
+\renvoiexemple{R128}{test de la lettre e, programme erroné}
+
+% [R129]
+\renvoiexemple{R129}{test de la lettre e, programme corrigé}

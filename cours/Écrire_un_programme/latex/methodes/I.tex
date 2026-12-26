@@ -1,0 +1,62 @@
+\partieannexe{I}{Expressions, instructions et structures de contrôle}
+
+% [R41]
+\begin{methode}{Parcourir une liste}{R41}
+\seraccrocheA{I.E.1}
+\Pour parcourir une liste (ou une chaîne de caractères, ou un tuple).
+
+On se demande : « Est-il utile d'accéder aux indices de cette liste ? »
+\begin{itemize}
+\item Si oui, on choisit d'itérer la liste par indices : \py{for i in range(len(L)):}
+\item Si non, on choisit d'itérer la liste par éléments : \py{for x in L:}
+\end{itemize}
+\end{methode}
+
+% [R46]
+\begin{methode}{Créer une liste de terme général connu}{R46}
+\seraccrocheA{I.E.2}
+\Pour créer une liste dont on connaît une expression du terme général.
+
+Soient $n$ un entier naturel et $f$ une fonction définie sur les entiers de $0$ à $n-1$.
+
+Une première solution est d'utiliser un simple \py{for}.
+\code{R46.py}
+Une solution alternative consiste à utiliser une liste par compréhension.
+\code{R46b.py}
+Les deux codes font la même chose.
+\end{methode}
+
+% [R48]
+\begin{methode}{Choisir entre while et for}{R48}
+\seraccrocheA{I.E.3}
+\Pour choisir entre une boucle \py{while} et une boucle \py{for}.
+\begin{itemize}
+\item Lorsque le nombre d'itérations est connu à l'avance, ou lorsqu'on connaît la suite des valeurs à parcourir, on préfère une boucle \py{for}.
+\item Lorsque le nombre d'itérations est inconnu, on choisit (par dépit !) une boucle \py{while}.
+\end{itemize}
+\end{methode}
+
+% [R53]
+\begin{methode}{Calculer une somme}{R53}
+\seraccrocheA{I.E.4}
+\Pour calculer une somme.
+\begin{enumerate}
+\item On définit une variable \py{s} que l'on initialise à zéro ; cette variable joue le rôle d'accumulateur.
+\item On choisit un parcours par élément ou par indice.
+\item On écrit le corps de boucle, l'instruction \py{s = s + …} étant répétée.
+\item On effectue un éventuel traitement de \py{s} en sortie de boucle.
+\end{enumerate}
+\end{methode}
+
+% [R55]
+\begin{methode}{Écrire une boucle while}{R55}
+\seraccrocheA{I.E.5}
+\Pour écrire une boucle \py{while}.
+
+On prend garde à :
+\begin{itemize}
+\item bien définir la condition de poursuite de la boucle \py{while}. Il arrive que la condition d'arrêt soit plus simple à formuler ; il est alors aisé de formuler la condition de poursuite de la boucle en écrivant \py{not(}condition d'arrêt\py{)} ;
+\item faire en sorte que la boucle finisse, en n'oubliant pas de modifier la variable sur laquelle porte la condition d'arrêt ;
+\item réfléchir si les variables en sortie de la boucle sont bien celles qu'on souhaitait avoir, et éventuellement les modifier, ou changer le moment où on modifie la variable sur laquelle porte la condition d'arrêt.
+\end{itemize}
+\end{methode}

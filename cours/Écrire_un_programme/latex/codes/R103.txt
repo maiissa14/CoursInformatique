@@ -1,0 +1,9 @@
+>>> x = 7.2
+>>> y = 3
+>>> div, mod = divmod(x, y)
+>>> div
+2.0
+>>> mod
+1.2000000000000002
+>>> div*y + mod == x
+True

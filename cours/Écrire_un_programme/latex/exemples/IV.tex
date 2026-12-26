@@ -1,0 +1,49 @@
+\partieannexe{IV}{Programmation orientée objet}
+
+% [R142]
+\exemple{Les attributs d'une variable aléatoire finie}{R142}
+Une variable aléatoire finie $X$ possède une loi, qui est la donnée de $X(\Omega) = \{x_1, \ldots, x_n\}$ et de l'application $X(\Omega) \to [0; 1]$, $x \mapsto P(X = x)$. Cette loi peut donc être représentée par le tableau :
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$x_1$ & $x_2$ & $\ldots$ & $x_n$ \\
+\hline
+$P(X = x_1)$ & $P(X = x_2)$ & $\ldots$ & $P(X = x_n)$ \\
+\hline
+\end{tabular}
+\end{center}
+Ce tableau est un attribut, de même que la liste $[x_1, x_2, \ldots, x_n]$ correspondant à $X(\Omega)$, l'entier $\mathrm{Card}(X(\Omega))$ et la liste des probabilités $[P(X = x_1), P(X = x_2), \ldots, P(X = x_n)]$. Toutes ces variables sont des attributs de notre variable aléatoire.
+
+% [R146]
+\exemple{Instanciation de la variable aléatoire X}{R146}
+Avec la classe~\ref{e:R144}, on initialise une variable aléatoire \py{X} par :
+\code{R146.txt}
+Cette opération est l'instanciation d'un objet de la classe \py{VariableAleatoire}. L'argument \py{T} doit être un tableau. Bien que la méthode constructeur ait deux paramètres, on ne l'appelle qu'avec un seul argument, puisqu'on ne donne pas d'argument correspondant à \py{self}.
+
+% [R147] écarté : sans correction (exercice « Classe Son »)
+
+% [R149]
+\exemple{Définir X et l'afficher}{R149}
+Avec le paramètre par défaut~\ref{e:R147} et la méthode~\ref{e:R148}, on définit une variable \py{X} et on l'affiche :
+\code{R149.txt}
+
+% [R151]
+\exemple{Affichage dans la console}{R151}
+On définit \py{X} comme précédemment. Avec la méthode \py{\_\_repr\_\_}, si on tape juste \py{X} dans la console, on obtient l'affichage :
+\code{R151.txt}
+Avec la méthode \py{\_\_str\_\_}, si on tape juste \py{X} dans la console, on obtient l'affichage :
+\code{R151b.txt}
+
+% [R153] écarté : sans correction (exercices sur l'espérance et sur la modification des attributs)
+
+% [R160]
+\exemple{Test de la classe Bernoulli}{R160}
+On teste la classe~\ref{e:R158} :
+\code{R160.txt}
+On obtient :
+\code{R160b.txt}
+La méthode \py{esperance} est définie dans la classe \py{Bernoulli} ; elle surcharge celle de la classe mère si celle-ci en a une. En effet, pour une variable aléatoire suivant la loi de Bernoulli de paramètre $p$, l'espérance est égale à $p$.
+
+% [R160] écarté : sans correction (exercice « classe Binomiale »)
+
+% [R163] écarté : sans correction (exercice « Classe Durée »)

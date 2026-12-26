@@ -1,0 +1,80 @@
+\partieannexe{I}{Expressions, instructions et structures de contrôle}
+
+% [R4]
+\exemple{Deux expressions évaluées}{R4}
+\code{R4.txt}
+
+% [R17]
+\exemple{Affectation puis utilisation}{R17}
+\code{R17.txt}
+
+% [R21]
+\exemple{Erreurs de syntaxe dues à une affectation}{R21}
+Si on écrit par exemple l'une des lignes suivantes, cela provoque une erreur de syntaxe et le programme s'arrête.
+\code{R21.txt}
+Ce sont des erreurs habituelles chez les novices, et qui arrivent aussi simplement lorsqu'on veut écrire trop vite un programme.
+
+% [R24]
+\exemple{Une assertion artificielle}{R24}
+L'instruction suivante, complètement artificielle, ne provoque pas d'erreur.
+\code{R24.py}
+En effet, \py{print("!!!!")} est une expression de valeur \py{None} et l'expression \py{not None} a pour valeur \py{True}.
+
+% [R27]
+\exemple{Un if sans else}{R27}
+\code{R27.py}
+Ce code affiche \py{1} si \py{x} est strictement positif, et ne fait rien sinon. Le corps du \py{if} (ici \py{print(1)}) est indenté ; il n'est exécuté que si la condition du \py{if} (ici \py{x > 0}) est évaluée à \py{True}.
+
+% [R28]
+\exemple{Un if avec else}{R28}
+\code{R28.py}
+
+% [R31]
+\exemple{Divisions successives par 10}{R31}
+\code{R31.py}
+Dans ce code, on affiche \py{y} puis on prend son quotient par $10$, tant qu'on n'a pas obtenu zéro. Le code affiche \py{123} puis \py{12} puis \py{1}.
+
+% [R33]
+\exemple{Parcours de range(5)}{R33}
+\code{R33.py}
+Ce code affiche tous les entiers de $0$ inclus à $5$ exclu.
+
+% [R43]
+\exemple{Somme des termes d'une liste}{R43}
+Pour calculer la somme des termes d'une liste \py{L}, l'accès aux indices est inutile : on choisit le parcours \py{for x in L:}
+
+% [R44]
+\exemple{Espérance d'une variable aléatoire}{R44}
+L'espérance $\mathbb{E}(X)$ d'une variable aléatoire $X$ à valeurs dans $[0, n-1]$ est définie par
+\[ \mathbb{E}(X) = \sum_{i=0}^{n-1} i\, \mathbb{P}(X = x_i), \]
+où $\mathbb{P}(X = i)$ désigne la probabilité que $X$ vaille $i$.
+
+On veut calculer cette espérance lorsque la liste \py{L} contient les probabilités des évènements $X = i$ (\py{L[i]} contient $\mathbb{P}(X = i)$). L'accès aux indices est indispensable : on choisit le parcours \py{for i in range(len(L)):}
+
+% [R45]
+\exemple{Tester si une liste est triée}{R45}
+Pour tester si une liste \py{L} est triée dans l'ordre croissant, on a besoin d'accéder simultanément à un élément et à son successeur lors du parcours. On choisit un parcours par indices et on s'arrête à l'avant-dernier élément : \py{for i in range(len(L)-1):}
+
+% [R47]
+\exemple{Liste des carrés}{R47}
+\py{[k**2 for k in range(5)]} renvoie \py{[0, 1, 4, 9, 16]}.
+
+% [R50]
+\exemple{Diviseurs d'un entier}{R50}
+Pour trouver l'ensemble des diviseurs d'un entier $n$, on utilise une boucle \py{for} : la borne supérieure à tester est connue ($n$, ou, en rusant un peu, $\sqrt{n}$).
+
+% [R51]
+\exemple{Suite récurrente dépassant un seuil}{R51}
+Pour connaître le plus petit entier $n$ tel que la suite récurrente $u_{n+1} = u_n^2 + 1$ dépasse $10^7$, pour un $u_0 > 0$ donné, on utilise une boucle \py{while}.
+
+% [R52]
+\exemple{Présence d'un élément dans une liste}{R52}
+Pour tester si un élément est présent dans une liste, une boucle \py{while} devrait a priori être envisagée, étant donné qu'on interrompt le parcours de cette liste dès lors qu'on trouve l'élément ou lorsqu'on a épuisé tous les éléments. Néanmoins, une boucle \py{for} peut aussi être utilisée dans le cadre d'une fonction, le \py{return} ayant comme effet bénéfique d'interrompre le parcours de la liste en cas de succès.
+
+% [R54]
+\exemple{Moyenne des inverses des carrés}{R54}
+Calculer $\displaystyle\frac{1}{n}\sum_{i=1}^{n}\frac{1}{i^2}$ : c'est une application du calcul d'une somme, avec un parcours par indice et un traitement de \py{s} en sortie de boucle (algorithme~\ref{e:R54}).
+
+% [R56]
+\exemple{Plus petit indice de somme partielle}{R56}
+Étant donné une liste $L = [p_0, \ldots, p_{n-1}]$ d'entiers naturels non nuls et un entier naturel $N$, calculer le plus petit indice $k$ (s'il existe) tel que $\displaystyle N \leqslant \sum_{i=0}^{k} p_i$. Par convention, $k$ est égal à $-1$ si $\displaystyle N > \sum_{i=0}^{n-1} p_i$. C'est une application de l'écriture d'une boucle \py{while} (algorithme~\ref{e:R56}).

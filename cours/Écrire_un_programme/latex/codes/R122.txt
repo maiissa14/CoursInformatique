@@ -1,0 +1,9 @@
+>>> inverse(-3)
+-0.33333333333333333
+>>> inverse(0)
+Traceback (most recent call last):
+  File "<pyshell#5>", line 1, in <module>
+    inverse(0)
+  File "C:/Documents/progs/test.py", line 5, in inverse
+    assert x != 0
+AssertionError

@@ -1,0 +1,11 @@
+def mafonction(...):
+    ...
+    # utilisation d'un dictionnaire pour stocker les données
+    dico = {}
+    # on teste si la clé appartient au dictionnaire
+    if cle in dico:
+        ...
+    # si la clé n'appartient pas au dictionnaire, on la crée
+    else:
+        dico[cle] = val
+    ...

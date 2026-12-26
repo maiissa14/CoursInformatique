@@ -1,0 +1,59 @@
+\begin{programme}{Attendus du programme officiel (1re année)}
+\textbf{2.1 Méthodes de programmation et analyse des algorithmes}
+
+On formalise par des leçons et travaux pratiques le travail entrepris au premier semestre concernant la discipline et les méthodes de programmation. Même si on ne prouve pas systématiquement tous les algorithmes, on dégage l'idée qu'un algorithme doit se prouver et que sa programmation doit se tester.
+
+\begin{itemize}
+\item \textbf{Instruction et expression. Effet de bord.} On peut signaler par exemple que le fait que l'affectation soit une instruction est un choix des concepteurs du langage Python et en expliquer les conséquences.
+\item \textbf{Spécification des données attendues en entrée, et fournies en sortie/retour.} On entraîne les étudiants à accompagner leurs programmes et leurs fonctions d'une spécification. Les signatures des fonctions sont toujours précisées.
+\item \textbf{Annotation d'un bloc d'instructions par une précondition, une postcondition, une propriété invariante.} Ces annotations se font à l'aide de commentaires.
+\item \textbf{Assertion.} L'utilisation d'assertions est encouragée par exemple pour valider des entrées. La levée d'une assertion entraîne l'arrêt du programme. Ni la définition ni le rattrapage des exceptions ne sont au programme.
+\item \textbf{Explicitation et justification des choix de conception ou programmation.} Les parties complexes de codes ou d'algorithmes font l'objet de commentaires qui l'éclairent en évitant la paraphrase. Le choix des collections employées (par exemple, liste ou dictionnaire) est un choix éclairé.
+\item \textbf{Jeu de tests associé à un programme.} Il n'est pas attendu de connaissances sur la génération automatique de jeux de tests ; un étudiant doit savoir écrire un jeu de tests à la main, donnant à la fois des entrées et les sorties correspondantes attendues. On sensibilise, par des exemples, à la notion de partitionnement des domaines d'entrée et au test des limites.
+\end{itemize}
+
+\textbf{A. Langage Python}
+
+Cette annexe liste limitativement les éléments du langage Python (version 3 ou supérieure) dont la connaissance est exigible des étudiants. Aucun concept sous-jacent n'est exigible au titre de la présente annexe. Aucune connaissance sur un module particulier n'est exigible des étudiants. Toute utilisation d'autres éléments du langage que ceux que liste cette annexe, ou d'une fonction d'un module, doit obligatoirement être accompagnée de la documentation utile, sans que puisse être attendue une quelconque maîtrise par les étudiants de ces éléments.
+
+\textbf{Traits généraux}
+\begin{itemize}
+\item Typage dynamique : l'interpréteur détermine le type à la volée lors de l'exécution du code.
+\item Principe d'indentation.
+\item Portée lexicale : lorsqu'une expression fait référence à une variable à l'intérieur d'une fonction, Python cherche la valeur définie à l'intérieur de la fonction et à défaut la valeur dans l'espace global du module.
+\item Appel de fonction par valeur : l'exécution de $f(x)$ évalue d'abord $x$ puis exécute $f$ avec la valeur calculée.
+\end{itemize}
+
+\textbf{Types de base}
+\begin{itemize}
+\item Opérations sur les entiers (\py{int}) : \py{+}, \py{-}, \py{*}, \py{//}, \py{**}, \py{\%} avec des opérandes positifs.
+\item Opérations sur les flottants (\py{float}) : \py{+}, \py{-}, \py{*}, \py{/}, \py{**}.
+\item Opérations sur les booléens (\py{bool}) : \py{not}, \py{or}, \py{and} (et leur caractère paresseux).
+\item Comparaisons \py{==}, \py{!=}, \py{<}, \py{>}, \py{<=}, \py{>=}.
+\end{itemize}
+
+\textbf{Types structurés}
+\begin{itemize}
+\item Structures indicées immuables (chaînes, tuples) : \py{len}, accès par indice positif valide, concaténation \py{+}, répétition \py{*}, tranche.
+\item Listes : création par compréhension \py{[e for x in s]}, par \py{[e] * n}, par \py{append} successifs ; \py{len}, accès par indice positif valide ; concaténation \py{+}, extraction de tranche, copie (y compris son caractère superficiel) ; \py{pop} en dernière position.
+\item Dictionnaires : création \py{\{c1: v1, …, cn: vn\}}, accès, insertion, présence d'une clé \py{k in d}, \py{len}, \py{copy}.
+\end{itemize}
+
+\textbf{Structures de contrôle}
+\begin{itemize}
+\item Instruction d'affectation avec \py{=}. Dépaquetage de tuples.
+\item Instruction conditionnelle : \py{if}, \py{elif}, \py{else}.
+\item Boucle \py{while} (sans \py{else}). \py{break}, \py{return} dans un corps de boucle.
+\item Boucle \py{for} (sans \py{else}) et itération sur \py{range(a, b)}, une chaîne, un tuple, une liste, un dictionnaire au travers des méthodes \py{keys} et \py{items}.
+\item Définition d'une fonction \py{def f(p1, …, pn)}, \py{return}.
+\end{itemize}
+
+\textbf{Divers}
+\begin{itemize}
+\item Introduction d'un commentaire avec \py{\#}.
+\item Utilisation simple de \py{print}, sans paramètre facultatif.
+\item Importation de modules avec \py{import module}, \py{import module as alias}, \py{from module import f, g, …}
+\item Manipulation de fichiers texte (la documentation utile de ces fonctions doit être rappelée ; tout problème relatif aux encodages est éludé) : \py{open}, \py{read}, \py{readline}, \py{readlines}, \py{split}, \py{write}, \py{close}.
+\item Assertion : \py{assert} (sans message d'erreur).
+\end{itemize}
+\end{programme}

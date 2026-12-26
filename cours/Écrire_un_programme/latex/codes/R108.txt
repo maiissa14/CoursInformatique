@@ -1,0 +1,10 @@
+>>> permute([1, 2, 3, 4])
+[4, 2, 3, 1]
+>>> help(permute)
+Help on function permute in module __main__:
+
+permute(liste)
+    liste est de type list
+    la fonction permute le premier et le dernier élément
+    et renvoie une nouvelle liste
+    permute([1, 2, 3, 4]) renvoie [4, 2, 3, 1]
