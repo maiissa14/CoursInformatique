@@ -7,7 +7,9 @@
 \providecommand{\og}{«~}
 \providecommand{\fg}{~»}
 \setmainfont{Latin Modern Roman}
-\newfontfamily\codefont{DejaVu Sans Mono}[Scale=0.82]
+% polices appelées par leur fichier .ttf : par leur nom, xdvipdfmx charge la version .pfb et échoue
+\newfontfamily\codefont{DejaVuSansMono.ttf}[Scale=0.82, BoldFont=DejaVuSansMono-Bold.ttf,
+  ItalicFont=DejaVuSansMono-Oblique.ttf, BoldItalicFont=DejaVuSansMono-BoldOblique.ttf]
 \usepackage[a4paper,left=1.8cm,right=1.8cm,top=2.72cm,bottom=2.4cm,headheight=14pt,headsep=0.9cm,footskip=24.5pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{stmaryrd}
